@@ -1,7 +1,7 @@
 # Pandu Skill
 
-- Seluruh antarmuka berbahasa Indonesia dan berada di `index.html`: HTML semantik, CSS dengan variabel tema, ilustrasi SVG sebaris, dan JavaScript biasa.
-- Pertahankan halaman tanpa kerangka kerja, proses build, layanan sisi server, penyimpanan data, atau pembayaran otomatis. Pilihan paket hanya disimpan selama halaman terbuka.
-- `qris.png` adalah aset opsional di akar proyek. Gunakan hanya gambar QRIS resmi, bukan kode buatan; kotak petunjuk tetap terlihat sampai gambar berhasil dimuat.
-- Saat mengubah pilihan kebutuhan, tab, atau tombol salin, jaga indikator aktif, navigasi keyboard, dan pengumuman status bagi pembaca layar. Pertahankan tema gelap dan pengaturan pengurangan gerak.
-- Petunjuk penggunaan lokal dan penggantian data contoh ada di `README.md`.
+- Antarmuka berbahasa Indonesia. Situs statis tanpa kerangka kerja atau proses build: `index.html` (landing) dan `checkout.html` (pendaftaran & pembayaran).
+- Semua harga, kontak, metode pembayaran, voucher, dan `demoMode` berada di `config.js`; jangan menulis harga langsung di HTML/JS lain (kartu paket diisi dari config).
+- Checkout menyimpan pesanan dan tema di `localStorage` (dibungkus try/catch). Tidak ada server atau payment gateway; verifikasi tetap manual via WhatsApp kecuali `demoMode`.
+- `qris.png` opsional dan harus QRIS resmi. Tanpa file itu, mode demo menampilkan QR ilustrasi berlabel DEMO.
+- Jaga aksesibilitas: fokus berpindah ke judul tiap langkah, pengumuman `role="status"`, navigasi keyboard, tema gelap/terang, dan pengurangan gerak.

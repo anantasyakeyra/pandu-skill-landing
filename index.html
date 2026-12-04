@@ -6,7 +6,14 @@
   <meta name="color-scheme" content="dark light">
   <title>Pandu Skill — Kelas Excel, Canva, dan Notion untuk Pemula</title>
   <meta name="description" content="Belajar Excel, Canva, dan Notion dari nol bersama Pandu Skill. Pilih tutor privat atau kelompok kecil untuk kelas online lewat Google Meet.">
+  <meta property="og:title" content="Pandu Skill — Kelas Excel, Canva, dan Notion untuk Pemula">
+  <meta property="og:description" content="Kelas privat & kelompok kecil lewat Google Meet. Daftar dan bayar online dalam 2 menit.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#100e1d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23defa99'/%3E%3Cpath d='M4 7c3.6-.7 5.7 0 8 1.8 2.3-1.8 4.4-2.5 8-1.8v10c-3.6-.7-5.7 0-8 1.8-2.3-1.8-4.4-2.5-8-1.8z' fill='none' stroke='%23202b0d' stroke-width='1.8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
+  <script>try{const t=localStorage.getItem('pandu-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+  <script src="config.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -24,6 +31,14 @@
     <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l2 12H3L5 8zm4 2V6a3 3 0 0 1 6 0v4"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h3m4 0h3"/></symbol>
     <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1"/><path d="m3 17 5-4 4 3 4-5 5 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm-4 3v-1m7-7v2"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/><path d="M17 13.5h.01" stroke-width="2.6"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8m4.7-8v8m4.6-8v8M19 10v8M3 21h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1.2-3.5 3.6-5 6.5-5s5.3 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7m2.5 3.5c1.5.8 2.5 2.4 3 5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8m-8 4h5"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21z"/><path d="M9 8h6m-6 4h6m-6 4h3"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></symbol>
   </svg>
@@ -34,11 +49,12 @@
     <div class="wrap header-inner">
       <a class="logo" href="#awal"><span class="logo-mark"><svg class="icon" aria-hidden="true"><use href="#i-logo"/></svg></span><span>Pandu <strong>Skill</strong></span></a>
       <nav aria-label="Navigasi utama">
-        <a href="#kelas">Kelas</a><a href="#paket">Paket</a><a href="#pembayaran">Pembayaran</a><a href="#cara-daftar">Cara daftar</a><a href="#kontak">Kontak</a>
+        <a href="#kelas">Kelas</a><a href="#keunggulan">Keunggulan</a><a href="#paket">Paket</a><a href="#pembayaran">Pembayaran</a><a href="#faq">FAQ</a>
       </nav>
       <div class="header-actions">
         <button class="button theme-toggle" type="button" aria-label="Aktifkan mode terang"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
-        <a class="button header-button" href="https://wa.me/6281234567890?text=Halo%20Pandu%20Skill%2C%20saya%20ingin%20konsultasi%20tentang%20kelas." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp</a>
+        <a class="button header-button header-wa" href="https://wa.me/6281234567890?text=Halo%20Pandu%20Skill%2C%20saya%20ingin%20konsultasi%20tentang%20kelas." target="_blank" rel="noopener noreferrer" data-wa="Halo Pandu Skill, saya ingin konsultasi tentang kelas."><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> <span>WhatsApp</span></a>
+        <a class="button button-primary header-button" href="checkout.html">Daftar sekarang</a>
       </div>
     </div>
   </header>
@@ -50,9 +66,13 @@
           <span class="eyebrow">Kelas keterampilan digital</span>
           <h1 id="judul">Belajar Excel, Canva, dan Notion dari nol, <em>langsung dipakai.</em></h1>
           <p class="hero-description">Kelas privat dan kelompok kecil lewat Google Meet untuk pemula, mahasiswa, dan pelaku usaha kecil yang ingin belajar lewat latihan praktis.</p>
-          <div class="hero-actions"><a class="button button-primary" href="#kelas">Jelajahi kelas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="button" href="https://wa.me/6281234567890?text=Halo%20Pandu%20Skill%2C%20saya%20ingin%20konsultasi%20tentang%20kelas." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Konsultasi lewat WhatsApp</a></div>
-          <p class="hero-note"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg> Kelas langsung lewat Google Meet</p>
+          <div class="hero-actions"><a class="button button-primary button-lg" href="checkout.html">Daftar &amp; bayar online <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="button button-lg" href="#kelas">Jelajahi kelas</a></div>
+          <ul class="hero-note">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg> Live via Google Meet</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg> Bayar QRIS / e-wallet / transfer</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Daftar &lt; 2 menit</li>
+          </ul>
         </div>
         <div class="visual" aria-hidden="true">
           <div class="app-window app-excel">
@@ -76,7 +96,7 @@
       <div class="wrap stats-inner">
         <div><strong data-count="3" aria-hidden="true">3</strong><p><span class="sr-only">3 </span>kelas <small>Excel, Canva, dan Notion</small></p></div>
         <div><strong data-count="12" aria-hidden="true">12</strong><p><span class="sr-only">12 </span>pertemuan contoh <small>4 per kelas di silabus</small></p></div>
-        <div><strong data-count="4" aria-hidden="true">4</strong><p><span class="sr-only">4 </span>metode pembayaran <small>Khusus e-wallet; tersedia juga QRIS dan transfer</small></p></div>
+        <div><strong data-count="8" aria-hidden="true">8</strong><p><span class="sr-only">8 </span>metode pembayaran <small>QRIS, 4 e-wallet, 3 bank</small></p></div>
       </div>
     </section>
     <div class="marquee">
@@ -95,16 +115,28 @@
           <button type="button" class="button choice" data-need="jualan" aria-pressed="false" aria-controls="rekomendasi"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg> Jualan online</button>
           <button type="button" class="button choice" data-need="jadwal" aria-pressed="false" aria-controls="rekomendasi"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Rapikan catatan dan jadwal</button>
         </div>
-        <div id="rekomendasi" role="status"><div class="recommendation" hidden><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><div><strong id="kelas-disarankan"></strong> <span id="alasan"></span></div></div></div>
+        <div id="rekomendasi" role="status"><div class="recommendation" hidden><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><div><strong id="kelas-disarankan"></strong> <span id="alasan"></span> <a id="rekomendasi-link" class="inline-link" href="checkout.html" hidden>Daftar kelas ini →</a></div></div></div>
       </div>
     </section>
     <section class="section" id="kelas" aria-labelledby="judul-kelas">
       <div class="wrap">
         <div class="section-head"><span class="eyebrow">01 / Kelas</span><h2 id="judul-kelas">Tiga kelas, satu titik mulai: dari nol.</h2><p>Latihan sederhana dengan contoh yang dekat dengan kegiatan sehari-hari.</p></div>
         <div class="cards class-grid">
-          <article class="card"><span class="tile tile-green"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><h3>Excel untuk pemula</h3><p>Rapikan angka dan data tanpa harus menghafal banyak rumus.</p><ul class="topics"><li>Membuat dan merapikan tabel</li><li>Menggunakan SUM, AVERAGE, dan IF</li><li>Mengurutkan dan menyaring data</li></ul></article>
-          <article class="card"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg></span><h3>Canva untuk konten dan promosi</h3><p>Buat desain sederhana untuk media sosial dan kebutuhan jualan.</p><ul class="topics"><li>Memilih dan mengubah templat</li><li>Menata warna, teks, dan gambar</li><li>Mengekspor desain untuk media sosial</li></ul></article>
-          <article class="card"><span class="tile tile-peach"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span><h3>Notion untuk produktivitas</h3><p>Kumpulkan catatan, tugas, dan jadwal dalam satu ruang kerja.</p><ul class="topics"><li>Membuat halaman dan blok catatan</li><li>Menyusun daftar tugas dan jadwal</li><li>Mengatur tampilan tabel dan kalender</li></ul></article>
+          <article class="card"><span class="tile tile-green"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><h3>Excel untuk pemula</h3><p>Rapikan angka dan data tanpa harus menghafal banyak rumus.</p><ul class="topics"><li>Membuat dan merapikan tabel</li><li>Menggunakan SUM, AVERAGE, dan IF</li><li>Mengurutkan dan menyaring data</li></ul><a class="card-link" href="checkout.html?kelas=excel">Daftar kelas ini <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+          <article class="card"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg></span><h3>Canva untuk konten dan promosi</h3><p>Buat desain sederhana untuk media sosial dan kebutuhan jualan.</p><ul class="topics"><li>Memilih dan mengubah templat</li><li>Menata warna, teks, dan gambar</li><li>Mengekspor desain untuk media sosial</li></ul><a class="card-link" href="checkout.html?kelas=canva">Daftar kelas ini <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+          <article class="card"><span class="tile tile-peach"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span><h3>Notion untuk produktivitas</h3><p>Kumpulkan catatan, tugas, dan jadwal dalam satu ruang kerja.</p><ul class="topics"><li>Membuat halaman dan blok catatan</li><li>Menyusun daftar tugas dan jadwal</li><li>Mengatur tampilan tabel dan kalender</li></ul><a class="card-link" href="checkout.html?kelas=notion">Daftar kelas ini <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="keunggulan" aria-labelledby="judul-keunggulan">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Kenapa / Pandu Skill</span><h2 id="judul-keunggulan">Belajar terarah, tanpa ribet.</h2><p>Semua yang kamu butuhkan untuk mulai — dari pendaftaran sampai latihan setelah kelas.</p></div>
+        <div class="bento">
+          <article class="bento-card bento-wide"><span class="tile tile-green"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg></span><div><h3>Live bareng tutor, bukan video rekaman</h3><p>Tanya langsung saat bingung. Layar dibagikan lewat Google Meet supaya kamu bisa ikut mempraktikkan.</p></div></article>
+          <article class="bento-card"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Kelas kecil</h3><p>Privat atau maksimal 5 orang, jadi semua kebagian perhatian.</p></article>
+          <article class="bento-card"><span class="tile tile-peach"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><h3>File latihan</h3><p>Dapat materi dan file latihan untuk diulang di rumah.</p></article>
+          <article class="bento-card"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><h3>Jadwal fleksibel</h3><p>Pilih pagi, siang, atau malam sesuai waktumu.</p></article>
+          <article class="bento-card bento-wide bento-accent"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><div><h3>Daftar &amp; bayar online, langsung dapat invoice</h3><p>Pilih paket, isi data, bayar lewat QRIS, e-wallet, atau transfer bank. Status pesanan bisa dicek kapan saja.</p></div><a class="button button-primary" href="checkout.html">Coba checkout <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
         </div>
       </div>
     </section>
@@ -139,64 +171,45 @@
     </section>
     <section class="section section-alt" id="paket" aria-labelledby="judul-paket">
       <div class="wrap">
-        <div class="section-head"><span class="eyebrow">02 / Paket</span><h2 id="judul-paket">Pilih cara belajarmu.</h2><p>Belajar berdua dengan tutor atau latihan bareng dalam kelompok kecil. Konfirmasi harga akhir lewat WhatsApp sebelum membayar.</p></div>
-        <div class="cards">
-          <article class="card package-card"><span class="package-type">Satu lawan satu</span><h3>Privat 1 sesi</h3><p>Bahas satu topik atau bawa contoh tugas yang sedang kamu kerjakan.</p><p class="price">Rp 85.000</p><span class="price-label">Perkiraan per sesi</span><a class="button package-link" href="#pembayaran" aria-label="Pilih paket Privat 1 sesi" data-package="Privat 1 sesi">Pilih paket <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-          <article class="card package-card"><span class="package-type">Belajar bertahap</span><h3>Privat paket 4 sesi</h3><p>Pelajari dasar-dasarnya, lalu gunakan sesi berikutnya untuk latihan dan membahas pertanyaan.</p><p class="price">Rp 300.000</p><span class="price-label">Perkiraan total untuk 4 sesi</span><a class="button package-link" href="#pembayaran" aria-label="Pilih paket Privat paket 4 sesi" data-package="Privat paket 4 sesi">Pilih paket <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-          <article class="card package-card"><span class="package-type">Maksimal 5 orang</span><h3>Kelompok kecil</h3><p>Belajar bersama teman atau rekan usaha dengan topik yang disepakati.</p><p class="price">Rp 45.000</p><span class="price-label">Perkiraan per orang per sesi</span><a class="button package-link" href="#pembayaran" aria-label="Pilih paket Kelompok kecil" data-package="Kelompok kecil (maksimal 5 orang)">Pilih paket <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+        <div class="section-head"><span class="eyebrow">02 / Paket</span><h2 id="judul-paket">Pilih cara belajarmu.</h2><p>Belajar berdua dengan tutor atau latihan bareng dalam kelompok kecil. Ambil 4 sesi privat sekaligus untuk harga bundle.</p></div>
+        <div class="cards pricing">
+          <article class="card package-card"><span class="package-type">Satu lawan satu</span><h3>Privat 1 sesi</h3><p>Bahas satu topik atau bawa contoh tugas yang sedang kamu kerjakan.</p><p class="price" data-price="privat1">Rp 85.000</p><span class="price-label">per sesi · 90 menit</span><ul class="topics"><li>Topik bebas sesuai kebutuhan</li><li>File latihan</li></ul><a class="button package-link" href="checkout.html?paket=privat1" data-package="privat1">Pilih paket <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+          <article class="card package-card featured"><span class="ribbon">Paling populer</span><span class="package-type">Belajar bertahap</span><h3>Privat paket 4 sesi</h3><p>Pelajari dasar-dasarnya, lalu gunakan sesi berikutnya untuk latihan dan membahas pertanyaan.</p><p class="price"><s data-price-normal="privat4">Rp 340.000</s> <span data-price="privat4">Rp 300.000</span></p><span class="price-label">total 4 sesi · <b class="save" data-save="privat4">hemat Rp 40.000</b></span><ul class="topics"><li>Silabus lengkap 4 pertemuan</li><li>Konsultasi tugas di sela sesi</li><li>File latihan tiap sesi</li></ul><a class="button button-primary package-link" href="checkout.html?paket=privat4" data-package="privat4">Pilih paket <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+          <article class="card package-card"><span class="package-type">Maksimal 5 orang</span><h3>Kelompok kecil</h3><p>Belajar bersama teman atau rekan usaha dengan topik yang disepakati.</p><p class="price" data-price="kelompok">Rp 45.000</p><span class="price-label">per orang per sesi</span><ul class="topics"><li>Seru belajar bareng teman</li><li>Paling hemat per orang</li></ul><a class="button package-link" href="checkout.html?paket=kelompok" data-package="kelompok">Pilih paket <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
         </div>
         <div class="calculator" id="kalkulator">
           <div class="section-head"><span class="eyebrow">Paket / Fleksibel</span><h3>Racik paket belajarmu.</h3><p>Atur kelas, jumlah sesi, dan format untuk melihat estimasi.</p></div>
           <form id="package-form">
             <div class="package-fields">
-              <label>Kelas<select name="kelas"><option>Excel</option><option>Canva</option><option>Notion</option></select></label>
-              <label>Jumlah sesi<select name="sesi"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+              <label>Kelas<select name="kelas"><option value="excel">Excel</option><option value="canva">Canva</option><option value="notion">Notion</option></select></label>
+              <label>Jumlah sesi<select name="sesi"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>12</option></select></label>
               <label>Format<select name="format"><option value="privat">Privat</option><option value="kelompok">Kelompok (maks. 5)</option></select></label>
+              <label class="peserta-field" hidden>Jumlah peserta<select name="peserta"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
             </div>
             <div class="calc-summary">
-              <div role="status"><p id="calc-description">Excel · 1 sesi · Privat</p><p class="calc-price" id="calc-price">Rp 85.000</p><p id="calc-note" class="note">Estimasi contoh, bukan harga final.</p></div>
+              <div role="status"><p id="calc-description">Excel · 1 sesi · Privat</p><p class="calc-price" id="calc-price">Rp 85.000</p><p id="calc-note" class="note">Harga final tampil di checkout.</p></div>
               <button type="submit" class="button button-primary">Lanjut ke pembayaran <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </form>
         </div>
       </div>
     </section>
-    <section class="section" id="pembayaran" aria-labelledby="judul-pembayaran" tabindex="-1">
+    <section class="section" id="pembayaran" aria-labelledby="judul-pembayaran">
       <div class="wrap">
-        <div class="section-head"><span class="eyebrow">03 / Pembayaran</span><h2 id="judul-pembayaran">Bayar dengan metode pilihanmu.</h2><p>Contoh informasi pembayaran. Jangan transfer ke nomor contoh di halaman ini.</p></div>
-        <div class="pay-box">
-          <div class="tabs" role="tablist" aria-label="Metode pembayaran">
-            <button type="button" role="tab" id="tab-qris" aria-selected="true" aria-controls="panel-qris">QRIS</button>
-            <button type="button" role="tab" id="tab-ewallet" aria-selected="false" aria-controls="panel-ewallet" tabindex="-1">E-wallet</button>
-            <button type="button" role="tab" id="tab-bank" aria-selected="false" aria-controls="panel-bank" tabindex="-1">Transfer bank</button>
+        <div class="section-head"><span class="eyebrow">03 / Pembayaran</span><h2 id="judul-pembayaran">Bayar online, sat-set.</h2><p>Checkout empat langkah dengan ringkasan harga transparan, voucher, batas waktu bayar, dan invoice otomatis.</p></div>
+        <div class="pay-overview">
+          <ol class="flow">
+            <li><span class="flow-num">1</span><div><strong>Pilih paket</strong><p>Kelas, format, dan jumlah sesi.</p></div></li>
+            <li><span class="flow-num">2</span><div><strong>Isi data &amp; jadwal</strong><p>Nama, WhatsApp, dan tanggal mulai.</p></div></li>
+            <li><span class="flow-num">3</span><div><strong>Bayar</strong><p>Scan QRIS atau transfer, lalu unggah bukti.</p></div></li>
+            <li><span class="flow-num">4</span><div><strong>Terima invoice</strong><p>Simpan PDF &amp; tambahkan ke kalender.</p></div></li>
+          </ol>
+          <div class="pay-methods">
+            <div class="method-row"><span class="method-label"><svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg> QRIS</span><span class="brand-chip brand-qris">QRIS</span></div>
+            <div class="method-row"><span class="method-label"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg> E-wallet</span><span class="brand-chip brand-gopay">GoPay</span><span class="brand-chip brand-ovo">OVO</span><span class="brand-chip brand-dana">DANA</span><span class="brand-chip brand-shopee">ShopeePay</span></div>
+            <div class="method-row"><span class="method-label"><svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg> Transfer bank</span><span class="brand-chip brand-bca">BCA</span><span class="brand-chip brand-mandiri">Mandiri</span><span class="brand-chip brand-bri">BRI</span></div>
+            <div class="pay-cta"><p><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Kode unik 3 digit membantu pembayaranmu terverifikasi lebih cepat.</p><a class="button button-primary" href="checkout.html">Mulai checkout <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
           </div>
-          <div id="panel-qris" class="qris-panel" role="tabpanel" aria-labelledby="tab-qris" tabindex="0">
-            <div class="qris-placeholder" id="qris-placeholder"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>Taruh gambar QRIS di sini (qris.png)</div>
-            <img class="qris-image" id="qris-image" alt="Kode QRIS Pandu Skill" hidden>
-            <div><h3>Nama merchant: Pandu Skill</h3><p>Scan dengan GoPay, OVO, DANA, ShopeePay, atau m-banking apa pun yang mendukung QRIS</p></div>
-          </div>
-          <div id="panel-ewallet" role="tabpanel" aria-labelledby="tab-ewallet" tabindex="0" hidden>
-            <ul class="pay-list">
-              <li class="pay-row"><div><strong>GoPay</strong><p><span class="account-number">0812-0000-0000</span> · Nama Pemilik (contoh)</p></div><button type="button" class="button copy" data-method="GoPay" aria-label="Salin nomor GoPay">Salin nomor</button></li>
-              <li class="pay-row"><div><strong>OVO</strong><p><span class="account-number">0812-0000-0000</span> · Nama Pemilik (contoh)</p></div><button type="button" class="button copy" data-method="OVO" aria-label="Salin nomor OVO">Salin nomor</button></li>
-              <li class="pay-row"><div><strong>DANA</strong><p><span class="account-number">0812-0000-0000</span> · Nama Pemilik (contoh)</p></div><button type="button" class="button copy" data-method="DANA" aria-label="Salin nomor DANA">Salin nomor</button></li>
-              <li class="pay-row"><div><strong>ShopeePay</strong><p><span class="account-number">0812-0000-0000</span> · Nama Pemilik (contoh)</p></div><button type="button" class="button copy" data-method="ShopeePay" aria-label="Salin nomor ShopeePay">Salin nomor</button></li>
-            </ul>
-          </div>
-          <div id="panel-bank" role="tabpanel" aria-labelledby="tab-bank" tabindex="0" hidden>
-            <ul class="pay-list">
-              <li class="pay-row"><div><strong>BCA</strong><p><span class="account-number">0000000000</span> · Nama Pemilik (contoh)</p></div><button type="button" class="button copy" data-method="BCA" aria-label="Salin nomor BCA">Salin nomor</button></li>
-              <li class="pay-row"><div><strong>Mandiri</strong><p><span class="account-number">0000000000</span> · Nama Pemilik (contoh)</p></div><button type="button" class="button copy" data-method="Mandiri" aria-label="Salin nomor Mandiri">Salin nomor</button></li>
-              <li class="pay-row"><div><strong>BRI</strong><p><span class="account-number">0000000000</span> · Nama Pemilik (contoh)</p></div><button type="button" class="button copy" data-method="BRI" aria-label="Salin nomor BRI">Salin nomor</button></li>
-            </ul>
-          </div>
-          <p id="status-salin" class="note" role="status"></p>
-          <div class="pay-followup">
-            <p class="selected-package" id="paket-terpilih" role="status">Belum ada paket yang dipilih.</p>
-            <ol><li>Pilih paket kelas yang kamu inginkan.</li><li>Bayar lewat salah satu metode setelah detailnya dikonfirmasi.</li><li>Kirim bukti pembayaran lewat WhatsApp.</li></ol>
-            <a class="button button-primary" id="kirim-bukti" href="https://wa.me/6281234567890?text=Halo%20Pandu%20Skill%2C%20saya%20ingin%20mengirim%20bukti%20pembayaran." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Kirim bukti bayar via WhatsApp</a>
-          </div>
-          <p class="note">Pembayaran dikonfirmasi manual setelah bukti bayar diterima. Semua nomor dan nama di halaman ini masih contoh.</p>
         </div>
       </div>
     </section>
@@ -204,8 +217,8 @@
       <div class="wrap">
         <div class="section-head"><span class="eyebrow">04 / Cara daftar</span><h2 id="judul-daftar">Mulai dalam tiga langkah.</h2></div>
         <ol class="steps">
-          <li><h3>Pilih kelas dan kirim pesan</h3><p>Ceritakan kelas yang kamu minati lewat <a href="https://wa.me/6281234567890?text=Halo%20Pandu%20Skill%2C%20saya%20ingin%20mendaftar%20kelas." target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p></li>
-          <li><h3>Sepakati jadwal</h3><p>Pilih waktu bersama tutor dan terima tautan Google Meet.</p></li>
+          <li><h3>Daftar &amp; bayar online</h3><p>Pilih paket di <a href="checkout.html">halaman checkout</a>, isi data, lalu bayar. Masih ragu? <a href="https://wa.me/6281234567890?text=Halo%20Pandu%20Skill%2C%20saya%20ingin%20mendaftar%20kelas." target="_blank" rel="noopener noreferrer" data-wa="Halo Pandu Skill, saya ingin mendaftar kelas.">Tanya dulu lewat WhatsApp</a>.</p></li>
+          <li><h3>Konfirmasi jadwal</h3><p>Tutor menghubungimu untuk memastikan jadwal dan mengirim tautan Google Meet.</p></li>
           <li><h3>Ikuti sesi dan lanjut latihan</h3><p>Belajar bersama tutor, lalu dapatkan materi dan latihan untuk dipakai kembali.</p></li>
         </ol>
       </div>
@@ -216,16 +229,29 @@
         <div class="accordion">
           <details name="faq"><summary>Apakah kelasnya cocok untuk pemula?</summary><div class="accordion-body"><p>Ya. Ketiga kelas dimulai dari dasar, dengan latihan yang bisa disesuaikan dengan kebutuhanmu.</p></div></details>
           <details name="faq"><summary>Bagaimana kelas online berlangsung?</summary><div class="accordion-body"><p>Kamu menyepakati jadwal dengan tutor dan menerima tautan Google Meet. Setelah sesi, kamu mendapat materi dan latihan.</p></div></details>
-          <details name="faq"><summary>Kapan saya boleh membayar?</summary><div class="accordion-body"><p>Konfirmasi harga akhir dan detail pembayaran melalui WhatsApp terlebih dahulu. Jangan gunakan nomor contoh. Konfirmasi pembayaran dilakukan manual setelah bukti diterima.</p></div></details>
+          <details name="faq"><summary>Metode pembayaran apa saja yang tersedia?</summary><div class="accordion-body"><p>QRIS (semua e-wallet dan m-banking), GoPay, OVO, DANA, ShopeePay, serta transfer BCA, Mandiri, dan BRI. Semuanya dipilih di halaman checkout.</p></div></details>
+          <details name="faq"><summary>Untuk apa kode unik di total pembayaran?</summary><div class="accordion-body"><p>Tiga digit terakhir (misalnya Rp 300.<b>271</b>) membantu kami mencocokkan transfer dengan pesananmu. Transfer persis sesuai nominal agar cepat terverifikasi.</p></div></details>
+          <details name="faq"><summary>Bagaimana kalau lewat batas waktu bayar?</summary><div class="accordion-body"><p>Pesanan otomatis kedaluwarsa. Kamu cukup membuat ulang pesanan dari halaman checkout — data yang sudah diisi tetap tersimpan.</p></div></details>
+          <details name="faq"><summary>Apakah ada diskon pelajar?</summary><div class="accordion-body"><p>Ada. Gunakan kode <b>PELAJAR10</b> di ringkasan pesanan untuk potongan 10%.</p></div></details>
         </div>
       </div>
     </section>
+    <section class="cta-band" aria-labelledby="judul-cta">
+      <div class="wrap cta-inner">
+        <div><h2 id="judul-cta">Siap mulai belajar minggu ini?</h2><p>Pilih paketmu sekarang — prosesnya kurang dari 2 menit.</p></div>
+        <div class="hero-actions"><a class="button button-primary button-lg" href="checkout.html">Daftar sekarang <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button button-lg" href="https://wa.me/6281234567890?text=Halo%20Pandu%20Skill%2C%20saya%20ingin%20konsultasi%20tentang%20kelas." target="_blank" rel="noopener noreferrer" data-wa="Halo Pandu Skill, saya ingin konsultasi tentang kelas."><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Konsultasi gratis</a></div>
+      </div>
+    </section>
   </main>
+  <div class="mobile-cta" aria-hidden="true" inert>
+    <div><small>Mulai dari</small><strong>Rp 45.000</strong></div>
+    <a class="button button-primary" href="checkout.html">Daftar sekarang</a>
+  </div>
   <footer id="kontak">
     <div class="wrap footer-inner">
       <div><a class="logo" href="#awal"><span class="logo-mark"><svg class="icon" aria-hidden="true"><use href="#i-logo"/></svg></span><span>Pandu <strong>Skill</strong></span></a><p class="footer-location">Semarang, Jawa Tengah (lokasi contoh)</p></div>
-      <div class="footer-links"><a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">WhatsApp: 0812-3456-7890</a><a href="https://www.instagram.com/pandu.skill/" target="_blank" rel="noopener noreferrer">Instagram @pandu.skill</a><a href="https://www.tiktok.com/@pandu.skill" target="_blank" rel="noopener noreferrer">TikTok @pandu.skill</a></div>
-      <p class="footer-disclaimer">Harga paket masih berupa perkiraan. Nama merek dan kontak di halaman ini masih contoh.</p>
+      <div class="footer-links"><a href="checkout.html">Daftar &amp; bayar</a><a href="checkout.html#riwayat">Cek pesanan</a><a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">WhatsApp: 0812-3456-7890</a><a href="https://www.instagram.com/pandu.skill/" target="_blank" rel="noopener noreferrer">Instagram @pandu.skill</a><a href="https://www.tiktok.com/@pandu.skill" target="_blank" rel="noopener noreferrer">TikTok @pandu.skill</a></div>
+      <p class="footer-disclaimer">© 2026 Pandu Skill · Proyek tugas website usaha. Nomor pembayaran dan kontak masih contoh (mode demo).</p>
     </div>
   </footer>
 </body>
