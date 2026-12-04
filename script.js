@@ -1,7 +1,6 @@
-// Harga contoh dalam rupiah; tarif kelompok berlaku per orang.
-const pricing = { privat: 85000, privatEmpatSesi: 300000, kelompok: 45000 };
-const rupiah = new Intl.NumberFormat('id-ID');
-const formatPrice = amount => `Rp ${rupiah.format(amount)}`;
+// Harga, kontak, dan metode pembayaran diatur di config.js.
+const C = window.PANDU;
+const formatPrice = C.rupiah;
 
 const recommendations = {
   kuliah: ['Excel dasar dan Notion untuk jadwal.', 'Pakai Excel untuk mengolah data tugas dan Notion untuk mencatat tenggat dalam satu tempat.'],
@@ -16,38 +15,44 @@ choices.forEach(choice => choice.addEventListener('click', () => {
   document.querySelector('.recommendation').hidden = false;
   document.querySelector('#kelas-disarankan').textContent = title;
   document.querySelector('#alasan').textContent = reason;
+  const kelas = { kuliah: 'excel', kantor: 'excel', jualan: 'canva', jadwal: 'notion' }[choice.dataset.need];
+  const link = document.querySelector('#rekomendasi-link');
+  link.href = `checkout.html?kelas=${kelas}`;
+  link.hidden = false;
 }));
 
-const packageLinks = [...document.querySelectorAll('.package-link')];
-const payment = document.querySelector('#pembayaran');
-const proofLink = document.querySelector('#kirim-bukti');
-function selectPackage(packageName, link) {
-  packageLinks.forEach(item => item.closest('.package-card').classList.toggle('selected', item === link));
-  document.querySelector('#paket-terpilih').textContent = `Paket dipilih: ${packageName}`;
-  const message = `Halo Pandu Skill, saya ingin mengirim bukti pembayaran untuk paket ${packageName}. Bukti pembayaran saya lampirkan.`;
-  proofLink.href = `https://wa.me/6281234567890?text=${encodeURIComponent(message)}`;
-  payment.focus({preventScroll: true});
+// Isi harga kartu paket dari config.js supaya selalu sama dengan checkout.
+for (const [id, paket] of Object.entries(C.paket)) {
+  const harga = C.hitungHarga(paket);
+  document.querySelectorAll(`[data-price="${id}"]`).forEach(el => { el.textContent = formatPrice(harga.total); });
+  document.querySelectorAll(`[data-price-normal="${id}"]`).forEach(el => { el.textContent = formatPrice(harga.normal); });
+  document.querySelectorAll(`[data-save="${id}"]`).forEach(el => { el.textContent = `hemat ${formatPrice(harga.hemat)}`; });
 }
-packageLinks.forEach(link => link.addEventListener('click', () => selectPackage(link.dataset.package, link)));
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = C.waLink(a.dataset.wa); });
 
 const packageForm = document.querySelector('#package-form');
+const pesertaField = packageForm.querySelector('.peserta-field');
 function estimatePackage() {
-  const fields = new FormData(packageForm);
-  const sessions = Number(fields.get('sesi'));
-  const group = fields.get('format') === 'kelompok';
-  const cost = group ? sessions * pricing.kelompok : sessions === 4 ? pricing.privatEmpatSesi : sessions * pricing.privat;
-  const description = `${fields.get('kelas')} · ${sessions} sesi · ${group ? 'Kelompok (maks. 5 orang)' : 'Privat'}`;
-  const estimate = `${formatPrice(cost)}${group ? ' per orang' : ''}`;
-  document.querySelector('#calc-description').textContent = description;
-  document.querySelector('#calc-price').textContent = estimate;
-  return `${description} — estimasi ${estimate}`;
+  const fields = Object.fromEntries(new FormData(packageForm));
+  const group = fields.format === 'kelompok';
+  pesertaField.hidden = !group;
+  const harga = C.hitungHarga({ format: fields.format, sesi: fields.sesi, peserta: fields.peserta });
+  const namaKelas = packageForm.kelas.selectedOptions[0].textContent;
+  document.querySelector('#calc-description').textContent =
+    `${namaKelas} · ${fields.sesi} sesi · ${group ? `Kelompok · ${fields.peserta} orang` : 'Privat'}`;
+  document.querySelector('#calc-price').textContent = formatPrice(harga.total);
+  document.querySelector('#calc-note').textContent = harga.hemat
+    ? `Hemat ${formatPrice(harga.hemat)} dengan harga bundle 4 sesi.`
+    : group ? `${formatPrice(C.harga.kelompokPerOrangPerSesi)} per orang per sesi.` : 'Ambil kelipatan 4 sesi untuk harga bundle.';
+  return fields;
 }
 packageForm.addEventListener('change', estimatePackage);
 packageForm.addEventListener('submit', event => {
   event.preventDefault();
-  location.hash = payment.id;
-  selectPackage(estimatePackage());
-  payment.scrollIntoView();
+  const f = estimatePackage();
+  const params = new URLSearchParams({ kelas: f.kelas, format: f.format, sesi: f.sesi });
+  if (f.format === 'kelompok') params.set('peserta', f.peserta);
+  location.href = `checkout.html?${params}`;
 });
 estimatePackage();
 
@@ -71,12 +76,18 @@ demo.addEventListener('input', event => {
 
 const root = document.documentElement;
 const theme = document.querySelector('.theme-toggle');
-theme.addEventListener('click', () => {
-  const light = root.dataset.theme !== 'light';
-  root.dataset.theme = light ? 'light' : 'dark';
+function syncTheme() {
+  const light = root.dataset.theme === 'light';
   theme.setAttribute('aria-label', `Aktifkan mode ${light ? 'gelap' : 'terang'}`);
   theme.querySelector('use').setAttribute('href', light ? '#i-moon' : '#i-sun');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f6f3fb' : '#100e1d');
+}
+theme.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  try { localStorage.setItem('pandu-theme', root.dataset.theme); } catch {}
+  syncTheme();
 });
+syncTheme();
 
 const marquee = document.querySelector('.marquee');
 const marqueeToggle = marquee.querySelector('button');
@@ -90,11 +101,18 @@ marqueeToggle.addEventListener('click', () => {
 const header = document.querySelector('.site-header');
 const progress = header.querySelector('.scroll-progress');
 const navigation = [...header.querySelectorAll('nav a')].map(link => ({ link, section: document.querySelector(link.hash) }));
+const mobileCta = document.querySelector('.mobile-cta');
+const heroSection = document.querySelector('.hero');
+const heroEnd = () => heroSection.offsetTop + heroSection.offsetHeight - 80;
 let scrollFrame;
 function updateNavigation() {
   scrollFrame = undefined;
   const scrolled = window.scrollY;
   header.classList.toggle('is-scrolled', scrolled > 48);
+  const showCta = scrolled > heroEnd() && scrolled < root.scrollHeight - window.innerHeight - 260;
+  mobileCta.classList.toggle('show', showCta);
+  if (showCta) { mobileCta.removeAttribute('inert'); mobileCta.removeAttribute('aria-hidden'); }
+  else { mobileCta.setAttribute('inert', ''); mobileCta.setAttribute('aria-hidden', 'true'); }
   const max = root.scrollHeight - window.innerHeight;
   progress.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrolled / max)) : 0})`;
   const edge = header.offsetHeight + 135;
@@ -163,82 +181,6 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       requestAnimationFrame(count);
     }
   }, { threshold: .1 });
-  document.querySelectorAll('.choices, .cards, .steps').forEach(group => group.classList.add('reveal-group'));
-  document.querySelectorAll('.hero-inner > *, section .section-head, .needs h2, .reveal-group > *, .stats [data-count], .sheet, .accordion, .calculator, .pay-box, .footer-inner').forEach(element => observer.observe(element));
+  document.querySelectorAll('.choices, .cards, .steps, .bento').forEach(group => group.classList.add('reveal-group'));
+  document.querySelectorAll('.hero-inner > *, section .section-head, .needs h2, .reveal-group > *, .stats [data-count], .sheet, .accordion, .calculator, .pay-overview, .bento-card, .cta-inner, .footer-inner').forEach(element => observer.observe(element));
 }
-
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-function selectTab(activeTab) {
-  tabs.forEach(tab => {
-    const active = tab === activeTab;
-    tab.setAttribute('aria-selected', String(active));
-    tab.tabIndex = active ? 0 : -1;
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
-  });
-}
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectTab(tab));
-  tab.addEventListener('keydown', event => {
-    const next = {
-      ArrowLeft: (index - 1 + tabs.length) % tabs.length,
-      ArrowRight: (index + 1) % tabs.length,
-      Home: 0,
-      End: tabs.length - 1
-    }[event.key];
-    if (!Number.isInteger(next)) return;
-    event.preventDefault();
-    selectTab(tabs[next]);
-    tabs[next].focus();
-  });
-});
-
-const qrisImage = document.querySelector('#qris-image');
-qrisImage.addEventListener('load', () => {
-  qrisImage.hidden = false;
-  document.querySelector('#qris-placeholder').hidden = true;
-});
-qrisImage.src = './qris.png';
-
-function copyFallback(number) {
-  const field = document.createElement('textarea');
-  field.value = number;
-  field.readOnly = true;
-  field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
-  const previousFocus = document.activeElement;
-  document.body.append(field);
-  try {
-    field.select();
-    if (!document.execCommand('copy')) throw new Error('Penyalinan tidak tersedia');
-  } finally {
-    field.remove();
-    previousFocus?.focus({preventScroll: true});
-  }
-}
-const copyStatus = document.querySelector('#status-salin');
-document.querySelectorAll('.copy').forEach(button => {
-  let resetTimer;
-  button.addEventListener('click', async () => {
-    const method = button.dataset.method;
-    const number = button.closest('.pay-row').querySelector('.account-number').textContent;
-    copyStatus.textContent = '';
-    try {
-      try {
-        if (!navigator.clipboard) throw new Error('Papan klip tidak tersedia');
-        await navigator.clipboard.writeText(number);
-      } catch {
-        copyFallback(number);
-      }
-      button.textContent = 'Tersalin';
-      button.setAttribute('aria-label', `Tersalin: nomor ${method}`);
-      copyStatus.textContent = `Nomor ${method} tersalin.`;
-      clearTimeout(resetTimer);
-      resetTimer = setTimeout(() => {
-        button.textContent = 'Salin nomor';
-        button.setAttribute('aria-label', `Salin nomor ${method}`);
-        if (copyStatus.textContent === `Nomor ${method} tersalin.`) copyStatus.textContent = '';
-      }, 2000);
-    } catch {
-      copyStatus.textContent = `Nomor ${method} tidak bisa disalin otomatis. Silakan salin manual: ${number}.`;
-    }
-  });
-});
