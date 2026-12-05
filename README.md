@@ -17,7 +17,7 @@ GitHub Pages/Netlify.
 | Keyra Anantasya P | 12010223140080 |
 | Reza Akmal Wibowo | 12010223140036 |
 | Augustinus Giovanni | 12010223140023 |
-| M Rafie Alfatiha | 12010232140039 |
+| M Rafie Alfatiha | 12010223140039 |
 
 ## Kelas dan harga
 
