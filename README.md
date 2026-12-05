@@ -5,8 +5,9 @@ paket, sampai **mendaftar, membayar, dan menerima invoice** dalam satu alur. Dib
 Indonesia tanpa kerangka kerja dan tanpa proses build, sehingga bisa langsung dibuka di peramban atau dipasang di
 GitHub Pages/Netlify.
 
-- **Halaman utama**: [`index.html`](index.html)
-- **Pendaftaran & pembayaran**: [`checkout.html`](checkout.html)
+- **Website (situs final)**: https://anantasyakeyra.github.io/pandu-skill-landing/
+- **Halaman pendaftaran & pembayaran**: https://anantasyakeyra.github.io/pandu-skill-landing/checkout.html
+- **Kode sumber**: [`index.html`](index.html) (halaman utama), [`checkout.html`](checkout.html) (checkout)
 - **Anggota**: lihat [Anggota](#anggota)
 
 ## Anggota
