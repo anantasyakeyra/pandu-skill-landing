@@ -7,7 +7,16 @@ GitHub Pages/Netlify.
 
 - **Halaman utama**: [`index.html`](index.html)
 - **Pendaftaran & pembayaran**: [`checkout.html`](checkout.html)
-- **Anggota**: _(menyusul)_
+- **Anggota**: lihat [Anggota](#anggota)
+
+## Anggota
+
+| Nama | NIM |
+|---|---|
+| Keyra Anantasya P | 12010223140080 |
+| Reza Akmal Wibowo | 12010223140036 |
+| Augustinus Giovanni | 12010223140023 |
+| M Rafie Alfatiha | 12010232140039 |
 
 ## Kelas dan harga
 
