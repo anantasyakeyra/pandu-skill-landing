@@ -1,43 +1,86 @@
-# Pandu Skill
+# Pandu Skill · Kelas Online Excel, Canva, dan Notion
 
-Website usaha kelas online **Excel, Canva, dan Notion** untuk pemula — lengkap dengan alur pendaftaran dan pembayaran online sampai invoice.
+Situs usaha kelas online untuk pemula yang ingin menguasai **Excel, Canva, dan Notion** — dari mengenal kelas, memilih
+paket, sampai **mendaftar, membayar, dan menerima invoice** dalam satu alur. Dibuat sebagai situs statis berbahasa
+Indonesia tanpa kerangka kerja dan tanpa proses build, sehingga bisa langsung dibuka di peramban atau dipasang di
+GitHub Pages/Netlify.
 
-## Fitur
+- **Halaman utama**: [`index.html`](index.html)
+- **Pendaftaran & pembayaran**: [`checkout.html`](checkout.html)
+- **Anggota**: _(menyusul)_
 
-**Landing page (`index.html`)**
-- Hero interaktif (parallax), statistik beranimasi, rekomendasi kelas sesuai kebutuhan
-- Demo Excel interaktif, silabus, perbandingan paket (harga bundle otomatis), kalkulator paket
-- Mode gelap/terang (tersimpan), progres gulir, tombol daftar melayang di ponsel
-- Aksesibel: navigasi keyboard, label pembaca layar, mendukung *reduced motion*
+## Kelas dan harga
 
-**Checkout (`checkout.html`)** — 5 langkah
-1. **Paket** — pilih kelas, format (privat/kelompok), jumlah sesi & peserta; harga dihitung langsung
-2. **Data diri** — validasi nama, nomor WhatsApp, email, tanggal mulai, waktu favorit
-3. **Metode bayar** — QRIS, GoPay, OVO, DANA, ShopeePay, BCA, Mandiri, BRI
-4. **Pembayaran** — nomor pesanan, batas waktu (countdown), kode unik 3 digit, tombol salin, cara bayar, unggah bukti (pratinjau), konfirmasi ke WhatsApp dengan pesan otomatis
-5. **Selesai** — invoice berstatus LUNAS, cetak/simpan PDF, simpan ke Google Calendar
+Semua angka di bawah dibaca dari [`config.js`](config.js); ubah di sana bila harga berganti.
 
-Plus: voucher (`PELAJAR10`, `HEMAT20`), ringkasan pesanan transparan, riwayat "Pesanan saya", pesanan tidak hilang saat halaman dimuat ulang.
+Sesi berlangsung live bersama tutor lewat Google Meet, dengan file latihan untuk diulang di rumah.
 
-## Struktur
-
-| File | Isi |
+| Kelas | Silabus contoh (4 pertemuan) |
 |---|---|
-| `config.js` | **Satu-satunya file yang perlu diubah**: harga, kontak, nomor pembayaran, voucher, mode demo |
-| `index.html`, `style.css`, `script.js` | Landing page |
-| `checkout.html`, `checkout.css`, `checkout.js` | Alur pendaftaran & pembayaran |
+| Excel untuk pemula | Sel, format angka, dan tabel → SUM, AVERAGE, IF → urut dan filter → Pivot Table dan dashboard sederhana |
+| Canva untuk konten & promosi | Kanvas dan templat → teks, warna, gambar → desain feed promosi → ekspor sesuai ukuran media sosial |
+| Notion untuk produktivitas | Halaman dan blok catatan → tugas dan jadwal mingguan → tampilan tabel dan kalender → templat rutinitas sendiri |
+
+| Paket | Harga |
+|---|---|
+| Privat 1 sesi (90 menit) | Rp 85.000 / sesi |
+| Privat paket 4 sesi | Rp 300.000 (hemat Rp 40.000; berlaku tiap kelipatan 4 sesi) |
+| Kelompok kecil | Rp 45.000 / orang / sesi, maksimal 5 peserta |
+
+Voucher contoh: `PELAJAR10` (diskon 10% pelajar/mahasiswa) dan `HEMAT20` (potongan Rp 20.000, minimal belanja Rp 150.000).
+
+## Halaman utama
+[`index.html`](index.html) berisi hero interaktif (parallax), statistik beranimasi, rekomendasi kelas sesuai kebutuhan,
+demo Excel interaktif, silabus, perbandingan paket dengan harga bundle otomatis, dan kalkulator paket. Tersedia mode
+gelap/terang (tersimpan di peramban), indikator progres gulir, dan tombol daftar melayang di ponsel. Halaman dapat
+dipakai dengan keyboard, berlabel untuk pembaca layar, dan menghormati pengaturan *reduced motion*.
+
+## Alur pendaftaran dan pembayaran
+[`checkout.html`](checkout.html) terdiri dari lima langkah:
+
+1. **Paket** — pilih kelas, format (privat/kelompok), jumlah sesi dan peserta; harga dihitung langsung.
+2. **Data diri** — nama, nomor WhatsApp, email, tanggal mulai, dan waktu favorit, lengkap dengan validasi.
+3. **Metode bayar** — QRIS, GoPay, OVO, DANA, ShopeePay, BCA, Mandiri, BRI.
+4. **Pembayaran** — nomor pesanan, batas waktu 60 menit (hitung mundur), kode unik 3 digit, tombol salin, panduan
+   cara bayar, unggah bukti dengan pratinjau, dan konfirmasi ke WhatsApp dengan pesan otomatis.
+5. **Selesai** — invoice berstatus LUNAS, cetak/simpan PDF, dan simpan jadwal ke Google Calendar.
+
+Ringkasan pesanan selalu terlihat, riwayat tersedia di menu **Pesanan saya**, dan pesanan tidak hilang saat halaman
+dimuat ulang (disimpan di `localStorage` peramban).
 
 ## Menjalankan
+Tanpa instalasi dan tanpa build.
 
-Buka `index.html` di peramban — tanpa instalasi atau build. Untuk tombol salin, jalankan lewat server lokal (`python3 -m http.server`) atau Netlify/GitHub Pages (direktori publikasi: akar repo, tanpa perintah build).
+```bash
+git clone https://github.com/anantasyakeyra/pandu-skill-landing.git
+cd pandu-skill-landing
+python3 -m http.server 8000      # lalu buka http://localhost:8000/
+```
+
+Membuka `index.html` langsung juga bisa, tetapi tombol salin membutuhkan server lokal atau hosting. Untuk GitHub Pages
+atau Netlify, direktori publikasi adalah akar repo dan tidak perlu perintah build.
 
 ## Mode demo vs. sungguhan
+`demoMode: true` di [`config.js`](config.js) menampilkan banner demo dan tombol **Simulasi lunas**, serta memverifikasi
+otomatis setelah "Saya sudah bayar" — cocok untuk presentasi.
 
-`demoMode: true` di `config.js` menampilkan banner demo dan tombol **Simulasi lunas**, serta memverifikasi otomatis setelah "Saya sudah bayar" — cocok untuk presentasi.
-
-Sebelum menerima uang sungguhan:
+Sebelum menerima pembayaran sungguhan:
 1. Ganti nomor e-wallet/rekening dan nama pemilik di `config.js`, lalu set `demoMode: false`.
-2. Letakkan gambar QRIS resmi bernama `qris.png` di folder yang sama (jangan memakai QR buatan).
-3. Ganti nomor WhatsApp dan tautan media sosial.
+2. Letakkan gambar QRIS resmi bernama `qris.png` di akar repo (jangan memakai QR buatan). Tanpa file ini, mode demo
+   menampilkan QR ilustrasi berlabel DEMO.
+3. Ganti nomor WhatsApp, email, dan tautan media sosial.
 
-Tanpa server, verifikasi pembayaran tetap manual lewat WhatsApp. Untuk verifikasi otomatis, hubungkan payment gateway (mis. Midtrans/Xendit) yang membutuhkan backend.
+Situs ini belum tersambung ke payment gateway, jadi verifikasi pembayaran dilakukan manual lewat WhatsApp. Verifikasi
+otomatis membutuhkan backend dan payment gateway (mis. Midtrans/Xendit).
+
+## Struktur
+```
+config.js        satu-satunya file yang perlu diubah: harga, kelas, paket, kontak, pembayaran, voucher, mode demo
+index.html       halaman utama (landing)
+style.css        gaya halaman utama
+script.js        interaksi halaman utama: tema, animasi, demo Excel, kalkulator paket
+checkout.html    alur pendaftaran & pembayaran 5 langkah
+checkout.css     gaya halaman checkout
+checkout.js      logika checkout: validasi, voucher, hitung mundur, invoice, riwayat pesanan
+AGENTS.md        panduan kerja untuk asisten AI di repo ini
+```
