@@ -39,6 +39,19 @@ Sesi berlangsung live bersama tutor lewat Google Meet, dengan file latihan untuk
 
 Voucher contoh: `PELAJAR10` (diskon 10% pelajar/mahasiswa) dan `HEMAT20` (potongan Rp 20.000, minimal belanja Rp 150.000).
 
+## Coba alurnya dalam 1 menit
+
+Situs berjalan dalam **mode demo**, jadi seluruh alur bisa dicoba tanpa mentransfer uang.
+
+1. Buka halaman checkout: https://anantasyakeyra.github.io/pandu-skill-landing/checkout.html
+2. Pilih kelas **Excel** dan paket **Privat 4 sesi** (Rp 300.000), lalu klik **Lanjut isi data**.
+3. Isi data diri dengan contoh apa saja, lalu klik **Pilih metode bayar**.
+4. Di ringkasan pesanan, masukkan voucher `PELAJAR10` dan klik **Pakai**. Harga turun menjadi Rp 270.000.
+5. Pilih **QRIS**, lalu klik **Buat pesanan & bayar**. Muncul nomor pesanan, kode unik, dan hitung mundur batas bayar.
+6. Klik **⚡ Simulasi lunas (demo)**. Invoice berstatus **LUNAS** tampil dan bisa dicetak/disimpan sebagai PDF atau
+   ditambahkan ke Google Calendar.
+7. Buka **Pesanan saya** di kanan atas untuk melihat riwayat pesanan.
+
 ## Halaman utama
 [`index.html`](index.html) berisi hero interaktif (parallax), statistik beranimasi, rekomendasi kelas sesuai kebutuhan,
 demo Excel interaktif, silabus, perbandingan paket dengan harga bundle otomatis, dan kalkulator paket. Tersedia mode
