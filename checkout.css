@@ -120,6 +120,11 @@ body:not([data-step="4"]):not([data-step="5"]) .stepper li.done{cursor:pointer}
 .copy-btn.copied{background:var(--mint);color:var(--green);border-color:var(--green)}
 .pay-target{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg);margin-bottom:16px}
 .qris-wrap{display:flex;gap:20px;align-items:center}
+.gateway{display:flex;gap:16px;align-items:flex-start}
+.gateway h3{margin:0 0 4px;font-size:1.15rem}
+.gateway p{font-size:.86rem;color:var(--muted);margin:0 0 6px}
+.gateway-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.gateway-actions [hidden]{display:none}
 .qris-wrap h3{margin:8px 0 4px;font-size:1.15rem}
 .qris-wrap p{font-size:.86rem;color:var(--muted)}
 .qr-frame{flex:none;width:190px;padding:10px;border-radius:14px;background:#fff;box-shadow:var(--shadow)}
@@ -235,7 +240,7 @@ body:not([data-step="4"]):not([data-step="5"]) .stepper li.done{cursor:pointer}
   .stepper li::before{top:14px}
   .option-grid.three,.option-grid.two,.option-grid.methods,.form-grid,.counter-row,.invoice-parties{grid-template-columns:1fr}
   .option-body.column{flex-direction:row;align-items:center}
-  .qris-wrap{flex-direction:column;align-items:flex-start}
+  .qris-wrap,.gateway{flex-direction:column;align-items:flex-start}
   .panel-actions{flex-direction:column-reverse}
   .panel-actions .button{width:100%}
   .spacer{display:none}

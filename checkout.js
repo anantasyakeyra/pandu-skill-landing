@@ -1,6 +1,7 @@
 /* Checkout Pandu Skill: paket → data diri → metode bayar → pembayaran → invoice.
- * Semua berjalan di peramban (tanpa server). Pesanan disimpan di localStorage
- * agar tidak hilang saat halaman dimuat ulang. Pengaturan ada di config.js. */
+ * Metode "Midtrans" memakai payment gateway lewat fungsi server di functions/api/;
+ * metode lain diverifikasi manual. Pesanan disimpan di localStorage agar tidak
+ * hilang saat halaman dimuat ulang. Pengaturan ada di config.js. */
 (() => {
   'use strict';
   const C = window.PANDU;
@@ -45,15 +46,7 @@
   /* ---------- Perhitungan ---------- */
   function hitung() {
     const base = C.hitungHarga(state);
-    let diskon = 0, voucherInfo = null;
-    const v = C.voucher[state.voucher];
-    if (v) {
-      if (v.minimal && base.total < v.minimal) voucherInfo = { gagal: `Minimal belanja ${rp(v.minimal)}` };
-      else {
-        diskon = v.tipe === 'persen' ? Math.round(base.total * v.nilai / 100) : Math.min(v.nilai, base.total);
-        voucherInfo = { label: v.label };
-      }
-    }
+    const { diskon, info: voucherInfo } = C.hitungDiskon(base.total, state.voucher);
     const kodeUnik = state.order?.kodeUnik || 0;
     return { ...base, diskon, voucherInfo, kodeUnik, bayar: base.total - diskon + kodeUnik };
   }
@@ -172,11 +165,12 @@
   }
 
   /* ---------- Langkah 3: metode bayar ---------- */
-  const ikonGrup = { 'QRIS': 'i-qr', 'E-wallet': 'i-wallet', 'Transfer bank': 'i-bank' };
+  const ikonGrup = { 'Otomatis': 'i-shield', 'QRIS': 'i-qr', 'E-wallet': 'i-wallet', 'Transfer bank': 'i-bank' };
+  const badgeGrup = { 'Otomatis': 'Lunas otomatis', 'QRIS': 'Paling cepat' };
   const grup = {};
   for (const [id, m] of Object.entries(C.pembayaran)) (grup[m.grup] ??= []).push([id, m]);
   $('#daftar-metode').innerHTML = Object.entries(grup).map(([g, list]) => `
-    <fieldset class="method-group"><legend><svg class="icon" aria-hidden="true"><use href="#${ikonGrup[g]}"/></svg> ${g}${g === 'QRIS' ? ' <span class="badge">Paling cepat</span>' : ''}</legend>
+    <fieldset class="method-group"><legend><svg class="icon" aria-hidden="true"><use href="#${ikonGrup[g]}"/></svg> ${g === 'Otomatis' ? 'Payment gateway' : g}${badgeGrup[g] ? ` <span class="badge">${badgeGrup[g]}</span>` : ''}</legend>
       <div class="option-grid ${list.length > 1 ? 'methods' : ''}">
       ${list.map(([id, m]) => `<label class="option method"><input type="radio" name="metode" value="${id}">
         <span class="option-body"><span class="brand-chip brand-${id}">${m.nama}</span><small>${m.info || (g === 'E-wallet' ? 'Transfer ke nomor e-wallet' : 'Transfer antarbank/ATM')}</small></span></label>`).join('')}
@@ -186,7 +180,8 @@
   f3.addEventListener('submit', e => {
     e.preventDefault();
     if (!state.metode) { $('#error-metode').textContent = 'Pilih salah satu metode pembayaran.'; return; }
-    buatPesanan();
+    if (state.metode === 'midtrans') buatPesananMidtrans();
+    else buatPesanan();
   });
 
   function buatPesanan() {
@@ -209,8 +204,100 @@
     toast('Pesanan dibuat. Silakan selesaikan pembayaran.');
   }
 
+  /* ---------- Payment gateway Midtrans ---------- */
+  async function buatPesananMidtrans() {
+    const btn = $('#tombol-buat');
+    if (btn.disabled) return;
+    btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+    try {
+      const d = state.data || {};
+      const res = await fetch('/api/buat-transaksi', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kelas: state.kelas, format: state.format, sesi: state.sesi, peserta: state.peserta,
+          voucher: state.voucher, data: { nama: d.nama, email: d.email, wa: d.wa }
+        })
+      });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(j.error || 'Gagal membuat transaksi. Coba lagi.');
+      const now = Date.now();
+      state.order = {
+        id: j.orderId, dibuat: now, kedaluwarsa: now + C.batasBayarMenit * 60000,
+        kodeUnik: 0, status: 'menunggu', total: j.total,
+        gateway: 'midtrans', snapToken: j.token
+      };
+      simpanRiwayat(); save(); goTo(4);
+      bukaSnap();
+    } catch (err) {
+      toast(err instanceof TypeError ? 'Tidak bisa terhubung ke server pembayaran.' : err.message);
+    } finally {
+      btn.disabled = false; btn.removeAttribute('aria-busy');
+    }
+  }
+
+  let snapDimuat;
+  function muatSnap() {
+    if (window.snap) return Promise.resolve();
+    return snapDimuat ??= new Promise((ok, gagal) => {
+      const s = document.createElement('script');
+      s.src = `https://app.${C.midtrans.production ? '' : 'sandbox.'}midtrans.com/snap/snap.js`;
+      s.dataset.clientKey = C.midtrans.clientKey;
+      s.onload = ok;
+      s.onerror = () => { snapDimuat = null; s.remove(); gagal(new Error('Jendela pembayaran Midtrans gagal dimuat.')); };
+      document.head.append(s);
+    });
+  }
+
+  async function bukaSnap() {
+    const o = state.order;
+    if (!o?.snapToken || o.status !== 'menunggu') return;
+    try { await muatSnap(); } catch (e) { toast(e.message); return; }
+    window.snap.pay(o.snapToken, {
+      onSuccess: () => cekStatus(),
+      onPending: () => { toast('Menunggu pembayaran diselesaikan.'); cekStatus({ diam: true }); },
+      onError: () => toast('Pembayaran gagal. Coba lagi atau pilih metode lain.'),
+      onClose: () => cekStatus({ diam: true })
+    });
+  }
+
+  let sedangCek = false;
+  async function cekStatus({ diam = false } = {}) {
+    const o = state.order;
+    if (!o || o.gateway !== 'midtrans' || o.status !== 'menunggu' || sedangCek) return;
+    sedangCek = true;
+    const btn = $('#cek-status');
+    if (btn) btn.disabled = true;
+    try {
+      const res = await fetch('/api/status?order_id=' + encodeURIComponent(o.id));
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(j.error || 'Gagal mengecek status pembayaran.');
+      if (state.order !== o) return;
+      if (j.status === 'lunas') {
+        o.jenisBayar = j.paymentType;
+        lunas();
+        toast('Pembayaran berhasil diterima Midtrans!');
+      } else if (j.status === 'kedaluwarsa' || j.status === 'batal') {
+        o.status = j.status; simpanRiwayat(); save(); tampilStatus(); jalankanTimer();
+        toast(j.status === 'batal' ? 'Pembayaran dibatalkan atau ditolak.' : 'Waktu pembayaran habis.');
+      } else if (!diam) {
+        toast('Pembayaran belum diterima. Selesaikan di jendela Midtrans.');
+      }
+    } catch (e) {
+      if (!diam) toast(e instanceof TypeError ? 'Tidak bisa terhubung ke server pembayaran.' : e.message);
+    } finally {
+      sedangCek = false;
+      if (btn) btn.disabled = false;
+    }
+  }
+  $('#pay-target').addEventListener('click', e => {
+    if (e.target.closest('#buka-snap')) bukaSnap();
+    if (e.target.closest('#cek-status')) cekStatus();
+  });
+
   /* ---------- Langkah 4: pembayaran ---------- */
   const caraBayar = {
+    'Otomatis': ['Klik <b>Bayar sekarang</b> untuk membuka jendela pembayaran resmi Midtrans.', 'Pilih QRIS, GoPay, ShopeePay, atau virtual account bank, lalu ikuti petunjuknya.', 'Setelah pembayaran berhasil, status pesanan otomatis menjadi <b>Lunas</b> tanpa perlu unggah bukti.', 'Jendela tertutup? Klik <b>Bayar sekarang</b> lagi atau <b>Cek status pembayaran</b>.'],
     'QRIS': ['Buka aplikasi e-wallet atau m-banking yang mendukung QRIS.', 'Pilih menu <b>Scan/Bayar</b>, lalu arahkan kamera ke kode QR.', 'Pastikan nama merchant <b>Pandu Skill</b> dan masukkan nominal sesuai total.', 'Selesaikan pembayaran, lalu screenshot bukti bayar.'],
     'E-wallet': ['Buka aplikasi {m} dan pilih menu <b>Kirim/Transfer</b>.', 'Masukkan nomor tujuan di atas dan cek nama penerima.', 'Masukkan nominal <b>persis</b> sesuai total (termasuk 3 digit kode unik).', 'Konfirmasi dengan PIN, lalu screenshot bukti bayar.'],
     'Transfer bank': ['Buka m-banking / internet banking / ATM.', 'Pilih <b>Transfer</b> ke rekening {m} di atas.', 'Masukkan nominal <b>persis</b> sesuai total (termasuk 3 digit kode unik) agar otomatis teridentifikasi.', 'Simpan struk atau screenshot bukti transfer.']
@@ -223,11 +310,21 @@
     $('#no-pesanan').textContent = o.id;
     $('#total-bayar').textContent = rp(h.bayar);
     $('#total-bayar-raw').textContent = String(h.bayar);
-    $('#info-kode-unik').innerHTML = o.kodeUnik
+    const gw = o.gateway === 'midtrans';
+    $('#info-kode-unik').innerHTML = gw
+      ? 'Nominal sudah termasuk diskon. Status pembayaran dicek langsung ke Midtrans.'
+      : o.kodeUnik
       ? `Termasuk kode unik <b>${o.kodeUnik}</b> untuk mempercepat verifikasi. Transfer tepat sampai 3 digit terakhir.`
       : 'Nominal sudah termasuk diskon. Tidak ada biaya tambahan.';
+    $('.upload').hidden = gw;
     const target = $('#pay-target');
-    if (state.metode === 'qris') {
+    if (gw) {
+      target.innerHTML = `<div class="gateway"><span class="brand-chip brand-midtrans">Midtrans</span>
+        <div><h3>Bayar lewat payment gateway</h3><p>QRIS, GoPay, ShopeePay, dan virtual account bank dalam satu jendela pembayaran resmi Midtrans.</p>
+        ${C.midtrans.production ? '' : '<p class="hint">Mode Sandbox: tidak ada uang sungguhan. Selesaikan pembayaran memakai simulator Midtrans.</p>'}
+        <div class="gateway-actions"><button type="button" class="button button-primary" id="buka-snap"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Bayar sekarang</button>
+        <button type="button" class="button" id="cek-status"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Cek status pembayaran</button></div></div></div>`;
+    } else if (state.metode === 'qris') {
       target.innerHTML = `<div class="qris-wrap"><div class="qr-frame">${qrDemo(o.id)}<img id="qris-asli" alt="Kode QRIS Pandu Skill" hidden></div>
         <div><span class="brand-chip brand-qris">QRIS</span><h3>Pandu Skill</h3><p>Scan dengan GoPay, OVO, DANA, ShopeePay, LinkAja, atau m-banking apa pun.</p>
         <p class="hint" id="qr-ket">${C.demoMode ? 'QR di samping hanya ilustrasi demo. Letakkan <code>qris.png</code> resmi agar tampil di sini.' : ''}</p></div></div>`;
@@ -240,7 +337,7 @@
         <button type="button" class="button copy-btn" data-copy-value="${m.nomor}"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Salin</button></div>`;
     }
     $('#cara-bayar').innerHTML = caraBayar[m.grup].map(s => `<li>${s.replace('{m}', m.nama)}</li>`).join('');
-    $('#simulasi-bayar').hidden = !C.demoMode;
+    $('#simulasi-bayar').hidden = !C.demoMode || gw;
     $('#wa-konfirmasi').href = C.waLink(pesanKonfirmasi());
     tampilStatus();
   }
@@ -251,7 +348,9 @@
     const label = { menunggu: 'Menunggu pembayaran', verifikasi: 'Sedang diverifikasi', kedaluwarsa: 'Kedaluwarsa', batal: 'Dibatalkan', lunas: 'Lunas' }[o.status];
     pill.textContent = label; pill.dataset.status = o.status;
     $('#verify-box').hidden = o.status !== 'verifikasi';
-    $('#sudah-bayar').hidden = o.status !== 'menunggu';
+    $('#sudah-bayar').hidden = o.gateway === 'midtrans' || o.status !== 'menunggu';
+    $('#buka-snap')?.toggleAttribute('hidden', o.status !== 'menunggu');
+    $('#cek-status')?.toggleAttribute('hidden', o.status !== 'menunggu');
     $('#sudah-bayar').disabled = false;
     if (o.status === 'kedaluwarsa') {
       $('#sudah-bayar').hidden = true;
@@ -351,7 +450,8 @@
     $('#inv-nama').textContent = d.nama;
     $('#inv-kontak').textContent = [d.wa, d.email].filter(Boolean).join(' · ');
     $('#inv-jadwal').textContent = `${tglIndo(d.tanggal)} · ${d.waktu}`;
-    $('#inv-metode').textContent = `Dibayar via ${m.nama}`;
+    const jenis = o.jenisBayar ? ' · ' + o.jenisBayar.replaceAll('_', ' ').toUpperCase() : '';
+    $('#inv-metode').textContent = `Dibayar via ${m.nama}${jenis}`;
     const satuan = state.format === 'kelompok' ? C.harga.kelompokPerOrangPerSesi : C.harga.privatPerSesi;
     const qty = state.format === 'kelompok' ? `${state.sesi} sesi × ${state.peserta} org` : `${state.sesi} sesi`;
     $('#inv-items').innerHTML = `<tr><td><strong>${C.kelas[state.kelas].nama}</strong><br><small>${state.format === 'kelompok' ? 'Kelompok kecil' : 'Privat'} · Google Meet · @ ${rp(satuan)}</small></td><td>${qty}</td><td>${rp(h.normal)}</td></tr>`;
@@ -521,6 +621,7 @@
     state = Object.assign(awal(), x); save(); syncAll();
     dlg.close();
     goTo(x.order.status === 'lunas' ? 5 : 4);
+    if (x.order.gateway === 'midtrans') cekStatus({ diam: true });
   });
 
   /* ---------- Utilitas ---------- */
@@ -570,5 +671,6 @@
   if (state.order?.status === 'menunggu' && Date.now() > state.order.kedaluwarsa) { state.order.status = 'kedaluwarsa'; simpanRiwayat(); }
   goTo(state.step || 1, { fokus: false });
   if (C.demoMode && state.order?.status === 'verifikasi') verifTimer = setTimeout(lunas, 3500);
+  if (state.order?.gateway === 'midtrans' && state.order.status === 'menunggu') cekStatus({ diam: true });
   if (location.hash === '#riwayat') { history.replaceState(null, '', location.pathname); $('#buka-riwayat').click(); }
 })();

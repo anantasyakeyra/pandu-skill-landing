@@ -289,7 +289,7 @@ h1 em{display:block;color:var(--brand);font-weight:700}
 
 /* ===== Tambahan v2: CTA, keunggulan, harga, pembayaran ===== */
 .brand-chip{display:inline-flex;align-items:center;padding:4px 10px;border-radius:7px;font:800 .82rem/1.2 var(--display);letter-spacing:-.01em;color:#fff;background:#555}
-.brand-qris{background:#e11b22}.brand-gopay{background:#00aed6}.brand-ovo{background:#4c2a86}.brand-dana{background:#118eea}
+.brand-midtrans{background:#002855}.brand-qris{background:#e11b22}.brand-gopay{background:#00aed6}.brand-ovo{background:#4c2a86}.brand-dana{background:#118eea}
 .brand-shopee{background:#ee4d2d}.brand-bca{background:#0060af}.brand-mandiri{background:#003d79;color:#ffc72c}.brand-bri{background:#00529c}
 .button-lg{min-height:52px;padding-inline:22px;font-size:.95rem}
 .button-primary{box-shadow:0 8px 24px -8px color-mix(in srgb,var(--action) 70%,transparent)}

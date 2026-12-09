@@ -1,9 +1,10 @@
 /*
  * PENGATURAN PANDU SKILL — cukup ubah file ini.
  * Semua harga, kontak, metode pembayaran, dan voucher dibaca dari sini
- * oleh halaman utama (index.html) dan halaman checkout (checkout.html).
+ * oleh halaman utama (index.html), halaman checkout (checkout.html), dan
+ * fungsi server Cloudflare di folder functions/ (agar harga tidak bisa diakali).
  */
-window.PANDU = {
+globalThis.PANDU = {
   // Mode demo: tombol "Simulasikan pembayaran berhasil" muncul di halaman pembayaran.
   // Ubah ke false saat sudah memakai nomor rekening/e-wallet asli.
   demoMode: true,
@@ -44,8 +45,17 @@ window.PANDU = {
   // Batas waktu pembayaran (menit) sebelum pesanan kedaluwarsa.
   batasBayarMenit: 60,
 
+  // Payment gateway Midtrans (Snap). Client Key aman dipasang di sini;
+  // Server Key TIDAK boleh ditulis di repo — simpan sebagai secret
+  // MIDTRANS_SERVER_KEY di Cloudflare Pages.
+  midtrans: {
+    clientKey: 'Mid-client-sl0ytXJsM3Ja7Q6R',
+    production: false                    // false = Sandbox (tanpa uang sungguhan)
+  },
+
   // Metode pembayaran. Ganti nomor & nama dengan data asli sebelum dipakai sungguhan.
   pembayaran: {
+    midtrans:{ grup: 'Otomatis',      nama: 'Midtrans',  info: 'QRIS, e-wallet & virtual account — lunas otomatis' },
     qris:    { grup: 'QRIS',          nama: 'QRIS',      info: 'Semua e-wallet & m-banking' },
     gopay:   { grup: 'E-wallet',      nama: 'GoPay',     nomor: '081200000000', atasNama: 'Nama Pemilik (contoh)' },
     ovo:     { grup: 'E-wallet',      nama: 'OVO',       nomor: '081200000000', atasNama: 'Nama Pemilik (contoh)' },
@@ -58,8 +68,8 @@ window.PANDU = {
 };
 
 /* Rumus harga dipakai bersama oleh kedua halaman. */
-window.PANDU.hitungHarga = function ({ format, sesi, peserta = 1 }) {
-  const h = window.PANDU.harga;
+globalThis.PANDU.hitungHarga = function ({ format, sesi, peserta = 1 }) {
+  const h = globalThis.PANDU.harga;
   sesi = Math.max(1, Number(sesi) || 1);
   if (format === 'kelompok') {
     peserta = Math.min(h.maksPesertaKelompok, Math.max(1, Number(peserta) || 1));
@@ -70,5 +80,13 @@ window.PANDU.hitungHarga = function ({ format, sesi, peserta = 1 }) {
   const total = Math.floor(sesi / 4) * h.privatBundle4 + (sesi % 4) * h.privatPerSesi;
   return { total, normal, hemat: normal - total };
 };
-window.PANDU.rupiah = n => 'Rp ' + new Intl.NumberFormat('id-ID').format(Math.round(n));
-window.PANDU.waLink = text => `https://wa.me/${window.PANDU.whatsapp}?text=${encodeURIComponent(text)}`;
+/* Diskon voucher, dipakai bersama oleh checkout dan server. */
+globalThis.PANDU.hitungDiskon = function (total, kode) {
+  const v = globalThis.PANDU.voucher[kode];
+  if (!v) return { diskon: 0, info: null };
+  if (v.minimal && total < v.minimal) return { diskon: 0, info: { gagal: `Minimal belanja ${globalThis.PANDU.rupiah(v.minimal)}` } };
+  const diskon = v.tipe === 'persen' ? Math.round(total * v.nilai / 100) : Math.min(v.nilai, total);
+  return { diskon, info: { label: v.label } };
+};
+globalThis.PANDU.rupiah = n => 'Rp ' + new Intl.NumberFormat('id-ID').format(Math.round(n));
+globalThis.PANDU.waLink = text => `https://wa.me/${globalThis.PANDU.whatsapp}?text=${encodeURIComponent(text)}`;
