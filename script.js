@@ -29,6 +29,7 @@ for (const [id, paket] of Object.entries(C.paket)) {
   document.querySelectorAll(`[data-save="${id}"]`).forEach(el => { el.textContent = `hemat ${formatPrice(harga.hemat)}`; });
 }
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = C.waLink(a.dataset.wa); });
+C.pasangTraktir();
 
 const packageForm = document.querySelector('#package-form');
 const pesertaField = packageForm.querySelector('.peserta-field');

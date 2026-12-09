@@ -667,6 +667,7 @@
   function syncAll() { syncForm1(); syncForm2(); $('#kode-voucher').value = state.voucher || ''; }
   $('#demo-banner').hidden = !C.demoMode;
   $('#wa-bantuan').href = C.waLink(`Halo ${C.brand}, saya butuh bantuan saat checkout.`);
+  C.pasangTraktir();
   syncAll(); hitungRiwayat();
   if (state.order?.status === 'menunggu' && Date.now() > state.order.kedaluwarsa) { state.order.status = 'kedaluwarsa'; simpanRiwayat(); }
   goTo(state.step || 1, { fokus: false });

@@ -45,6 +45,13 @@ globalThis.PANDU = {
   // Batas waktu pembayaran (menit) sebelum pesanan kedaluwarsa.
   batasBayarMenit: 60,
 
+  // Tombol donasi "Traktir kopi" (Trakteer/Saweria). Isi dengan tautan halaman
+  // donasi, mis. 'https://trakteer.id/namakamu'. Kosongkan untuk menyembunyikan tombol.
+  traktir: {
+    url: '',
+    label: 'Traktir kopi'
+  },
+
   // Payment gateway Midtrans (Snap). Client Key aman dipasang di sini;
   // Server Key TIDAK boleh ditulis di repo — simpan sebagai secret
   // MIDTRANS_SERVER_KEY di Cloudflare Pages.
@@ -87,6 +94,17 @@ globalThis.PANDU.hitungDiskon = function (total, kode) {
   if (v.minimal && total < v.minimal) return { diskon: 0, info: { gagal: `Minimal belanja ${globalThis.PANDU.rupiah(v.minimal)}` } };
   const diskon = v.tipe === 'persen' ? Math.round(total * v.nilai / 100) : Math.min(v.nilai, total);
   return { diskon, info: { label: v.label } };
+};
+/* Pasang tautan "Traktir kopi" pada elemen [data-traktir]; tetap tersembunyi bila url kosong. */
+globalThis.PANDU.pasangTraktir = function (root = document) {
+  const t = globalThis.PANDU.traktir || {};
+  if (!/^https:\/\/\S+$/.test(t.url || '')) return;
+  root.querySelectorAll('[data-traktir]').forEach(a => {
+    a.href = t.url;
+    const label = a.querySelector('[data-traktir-label]');
+    if (label && t.label) label.textContent = a.dataset.traktir ? `${t.label} ${a.dataset.traktir}` : t.label;
+    a.hidden = false;
+  });
 };
 globalThis.PANDU.rupiah = n => 'Rp ' + new Intl.NumberFormat('id-ID').format(Math.round(n));
 globalThis.PANDU.waLink = text => `https://wa.me/${globalThis.PANDU.whatsapp}?text=${encodeURIComponent(text)}`;
