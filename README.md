@@ -133,12 +133,6 @@ Invoice LUNAS         ◀──────── "lunas" hanya jika Midtrans me
   set `production: true` di `config.js`, isi Server Key Production, lalu tambahkan variabel `MIDTRANS_PRODUCTION=true`
   di Cloudflare.
 
-## Donasi "Traktir kopi"
-Selain pembayaran kelas lewat Midtrans, pengunjung bisa mendukung Pandu Skill lewat tombol **☕ Traktir kopi** yang
-mengarah ke halaman donasi (Trakteer/Saweria). Tombol muncul di ajakan akhir dan footer halaman utama, serta di halaman
-invoice setelah pembayaran. Tautannya diatur di `config.js` (`traktir.url`), dan tombol disembunyikan bila tautannya
-kosong.
-
 ## Menjalankan
 Tanpa instalasi dan tanpa build.
 
@@ -182,7 +176,7 @@ Keterbatasan saat ini:
 
 ## Struktur
 ```
-config.js        satu-satunya file yang perlu diubah: harga, kelas, paket, kontak, pembayaran, voucher, Midtrans, traktir, mode demo/manual
+config.js        satu-satunya file yang perlu diubah: harga, kelas, paket, kontak, pembayaran, voucher, Midtrans, mode demo/manual
 index.html       halaman utama (landing)
 style.css        gaya halaman utama
 script.js        interaksi halaman utama: tema, animasi, demo Excel, kalkulator paket
