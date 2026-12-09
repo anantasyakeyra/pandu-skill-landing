@@ -68,11 +68,18 @@ Pilih salah satu cara berikut.
 Metode kartu hanya muncul jika sudah aktif di dasbor Midtrans Sandbox (**Settings → Snap Checkout**).
 
 **C. QRIS**
-1. Di jendela Midtrans, pilih **QRIS**. Klik kanan gambar QR, lalu pilih **Salin alamat gambar** (*Copy Image Address*).
-2. Buka simulator QRIS: https://simulator.sandbox.midtrans.com/v2/qris/index
-3. Tempel alamat gambar QR, klik **Scan QR**, lalu klik **Pay**.
 
-QRIS Sandbox tidak bisa dibayar dengan aplikasi e-wallet sungguhan. Gunakan simulator di atas.
+Di mode Sandbox, QR **tidak di-scan dengan HP**: aplikasi GoPay atau m-banking sungguhan tidak bisa membaca QR uji
+coba Midtrans. Proses "scan" dilakukan di web simulator dengan menempelkan alamat gambar QR.
+1. Di jendela Midtrans, pilih **QRIS** sampai gambar QR muncul.
+2. Klik kanan gambar QR (di Mac: **Control + klik** atau klik dua jari), lalu pilih **Copy Image Address**
+   (*Salin Alamat Gambar*).
+3. Buka simulator QRIS di tab baru: https://simulator.sandbox.midtrans.com/v2/qris/index
+4. Tempel alamat tadi di kolom **QR Code Image URL**, lalu klik **Scan QR**. Detail pembayaran dan nominalnya akan muncul.
+5. Klik **Pay**.
+
+Jika **Copy Image Address** tidak muncul di Safari, buka checkout di Chrome. Jika pilihan QRIS tidak ada di jendela
+Midtrans, metode itu belum aktif di akun Sandbox. Gunakan VA BCA atau kartu uji coba.
 
 ### 3. Selesaikan pesanan
 1. Kembali ke tab checkout. Jika jendela Midtrans masih terbuka, tutup saja.
