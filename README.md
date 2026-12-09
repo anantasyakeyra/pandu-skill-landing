@@ -2,11 +2,10 @@
 
 Situs usaha kelas online untuk pemula yang ingin menguasai **Excel, Canva, dan Notion** — dari mengenal kelas, memilih
 paket, sampai **mendaftar, membayar, dan menerima invoice** dalam satu alur. Dibuat sebagai situs statis berbahasa
-Indonesia tanpa kerangka kerja dan tanpa proses build, sehingga bisa langsung dibuka di peramban atau dipasang di
-GitHub Pages/Netlify.
+Indonesia tanpa kerangka kerja dan tanpa proses build, dan di-hosting di **Cloudflare Pages**.
 
-- **Website (situs final)**: https://anantasyakeyra.github.io/pandu-skill-landing/
-- **Halaman pendaftaran & pembayaran**: https://anantasyakeyra.github.io/pandu-skill-landing/checkout.html
+- **Website (situs final)**: https://pandu-skill.pages.dev/
+- **Halaman pendaftaran & pembayaran**: https://pandu-skill.pages.dev/checkout.html
 - **Kode sumber**: [`index.html`](index.html) (halaman utama), [`checkout.html`](checkout.html) (checkout)
 - **Anggota**: lihat [Anggota](#anggota)
 
@@ -43,7 +42,7 @@ Voucher contoh: `PELAJAR10` (diskon 10% pelajar/mahasiswa) dan `HEMAT20` (potong
 
 Situs berjalan dalam **mode demo**, jadi seluruh alur bisa dicoba tanpa mentransfer uang.
 
-1. Buka halaman checkout: https://anantasyakeyra.github.io/pandu-skill-landing/checkout.html
+1. Buka halaman checkout: https://pandu-skill.pages.dev/checkout.html
 2. Pilih kelas **Excel** dan paket **Privat 4 sesi** (Rp 300.000), lalu klik **Lanjut isi data**.
 3. Isi data diri dengan contoh apa saja, lalu klik **Pilih metode bayar**.
 4. Di ringkasan pesanan, masukkan voucher `PELAJAR10` dan klik **Pakai**. Harga turun menjadi Rp 270.000.
@@ -80,8 +79,17 @@ cd pandu-skill-landing
 python3 -m http.server 8000      # lalu buka http://localhost:8000/
 ```
 
-Membuka `index.html` langsung juga bisa, tetapi tombol salin membutuhkan server lokal atau hosting. Untuk GitHub Pages
-atau Netlify, direktori publikasi adalah akar repo dan tidak perlu perintah build.
+Membuka `index.html` langsung juga bisa, tetapi tombol salin membutuhkan server lokal atau hosting.
+
+## Deploy ke Cloudflare Pages
+Situs di-deploy otomatis ke https://pandu-skill.pages.dev/ setiap kali ada push ke branch `main`.
+
+Cara memasang dari awal:
+1. Masuk ke dash.cloudflare.com → **Workers & Pages** → **Create application** → **Continue to Pages**.
+2. Pilih **Import an existing Git repository**, hubungkan GitHub, lalu pilih repo `pandu-skill-landing`.
+3. Isi pengaturan: Project name `pandu-skill`, Production branch `main`, Framework preset **None**,
+   Build command dan Build output directory **dikosongkan**.
+4. Klik **Save and Deploy**.
 
 ## Mode demo vs. sungguhan
 `demoMode: true` di [`config.js`](config.js) menampilkan banner demo dan tombol **Simulasi lunas**, serta memverifikasi
