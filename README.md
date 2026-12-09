@@ -78,6 +78,11 @@ coba Midtrans. Proses "scan" dilakukan di web simulator dengan menempelkan alama
 4. Tempel alamat tadi di kolom **QR Code Image URL**, lalu klik **Scan QR**. Detail pembayaran dan nominalnya akan muncul.
 5. Klik **Pay**.
 
+Lewat HP: screenshot QR **tidak bisa dipakai**, karena simulator hanya menerima alamat (URL) gambar QR dan tidak
+menerima unggahan gambar. Sebagai gantinya, tekan lama gambar QR, lalu pilih **Salin Alamat Gambar** atau **Buka
+Gambar di Tab Baru**. Jika memilih yang kedua, salin alamat dari kolom alamat browser. Setelah itu tempel alamatnya di
+simulator seperti langkah 4–5.
+
 Jika **Copy Image Address** tidak muncul di Safari, buka checkout di Chrome. Jika pilihan QRIS tidak ada di jendela
 Midtrans, metode itu belum aktif di akun Sandbox. Gunakan VA BCA atau kartu uji coba.
 
