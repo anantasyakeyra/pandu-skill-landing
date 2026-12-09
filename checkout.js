@@ -168,7 +168,13 @@
   const ikonGrup = { 'Otomatis': 'i-shield', 'QRIS': 'i-qr', 'E-wallet': 'i-wallet', 'Transfer bank': 'i-bank' };
   const badgeGrup = { 'Otomatis': 'Lunas otomatis', 'QRIS': 'Paling cepat' };
   const grup = {};
-  for (const [id, m] of Object.entries(C.pembayaran)) (grup[m.grup] ??= []).push([id, m]);
+  const metodeTampil = Object.entries(C.pembayaran).filter(([, m]) => C.pembayaranManual || m.grup === 'Otomatis');
+  for (const [id, m] of metodeTampil) (grup[m.grup] ??= []).push([id, m]);
+  // Metode yang tersimpan tapi sudah disembunyikan: kembalikan ke pilihan yang tersedia.
+  function metodeBawaan() {
+    if (!state.order && !metodeTampil.some(([id]) => id === state.metode)) state.metode = metodeTampil.length === 1 ? metodeTampil[0][0] : '';
+  }
+  if (!C.pembayaranManual) $('#step-3 .panel-head p').innerHTML = 'Pembayaran diproses oleh <strong>Midtrans</strong>: pilih QRIS, e-wallet, virtual account bank, atau kartu di jendela pembayaran. Status lunas terverifikasi otomatis. Punya kode voucher? Masukkan di ringkasan pesanan.';
   $('#daftar-metode').innerHTML = Object.entries(grup).map(([g, list]) => `
     <fieldset class="method-group"><legend><svg class="icon" aria-hidden="true"><use href="#${ikonGrup[g]}"/></svg> ${g === 'Otomatis' ? 'Payment gateway' : g}${badgeGrup[g] ? ` <span class="badge">${badgeGrup[g]}</span>` : ''}</legend>
       <div class="option-grid ${list.length > 1 ? 'methods' : ''}">
@@ -549,7 +555,7 @@
     document.body.dataset.step = n;
     if (n === 1) syncForm1();
     if (n === 2) syncForm2();
-    if (n === 3) $$('input[name="metode"]').forEach(i => { i.checked = i.value === state.metode; });
+    if (n === 3) { metodeBawaan(); $$('input[name="metode"]').forEach(i => { i.checked = i.value === state.metode; }); }
     if (n === 4) { renderPembayaran(); jalankanTimer(); }
     if (n === 5) { clearInterval(timer); renderInvoice(); }
     render();
@@ -665,7 +671,10 @@
 
   /* ---------- Mulai ---------- */
   function syncAll() { syncForm1(); syncForm2(); $('#kode-voucher').value = state.voucher || ''; }
-  $('#demo-banner').hidden = !C.demoMode;
+  if (!C.pembayaranManual) {
+    $('#demo-banner').hidden = C.midtrans.production;
+    $('#demo-banner').innerHTML = '<strong>Mode uji coba.</strong> Pembayaran memakai Midtrans Sandbox — tidak ada uang sungguhan. <a href="https://github.com/anantasyakeyra/pandu-skill-landing#tata-cara-pembayaran" target="_blank" rel="noopener noreferrer">Lihat tata cara pembayaran</a>.';
+  } else $('#demo-banner').hidden = !C.demoMode;
   $('#wa-bantuan').href = C.waLink(`Halo ${C.brand}, saya butuh bantuan saat checkout.`);
   C.pasangTraktir();
   syncAll(); hitungRiwayat();

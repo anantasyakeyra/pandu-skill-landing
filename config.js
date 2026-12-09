@@ -5,9 +5,13 @@
  * fungsi server Cloudflare di folder functions/ (agar harga tidak bisa diakali).
  */
 globalThis.PANDU = {
-  // Mode demo: tombol "Simulasikan pembayaran berhasil" muncul di halaman pembayaran.
-  // Ubah ke false saat sudah memakai nomor rekening/e-wallet asli.
+  // Mode demo: tombol "Simulasikan pembayaran berhasil" muncul di halaman pembayaran
+  // untuk metode manual. Ubah ke false saat sudah memakai nomor rekening/e-wallet asli.
   demoMode: true,
+
+  // Metode bayar manual (QRIS statis, e-wallet, transfer bank) di bawah "pembayaran".
+  // false = hanya Midtrans yang ditampilkan di checkout.
+  pembayaranManual: false,
 
   brand: 'Pandu Skill',
   whatsapp: '6281234567890',            // format internasional tanpa + dan spasi

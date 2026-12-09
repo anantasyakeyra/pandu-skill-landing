@@ -8,6 +8,7 @@ kerangka kerja dan tanpa proses build, lalu di-hosting di **Cloudflare Pages** b
 - **Website (situs final)**: https://pandu-skill.pages.dev/
 - **Halaman pendaftaran & pembayaran**: https://pandu-skill.pages.dev/checkout.html
 - **Kode sumber**: [`index.html`](index.html) (halaman utama), [`checkout.html`](checkout.html) (checkout)
+- **Tata cara pembayaran**: lihat [Tata cara pembayaran](#tata-cara-pembayaran)
 - **Anggota**: lihat [Anggota](#anggota)
 
 ## Anggota
@@ -39,26 +40,49 @@ Sesi berlangsung live bersama tutor lewat Google Meet, dengan file latihan untuk
 
 Voucher contoh: `PELAJAR10` (diskon 10% pelajar/mahasiswa) dan `HEMAT20` (potongan Rp 20.000, minimal belanja Rp 150.000).
 
-## Coba alurnya dalam 2 menit
+## Tata cara pembayaran
 
-Midtrans berjalan dalam mode **Sandbox**, jadi pembayaran bisa dicoba tanpa uang sungguhan.
+Pembayaran memakai payment gateway **Midtrans** dalam mode **Sandbox** (uji coba): tidak ada uang sungguhan yang
+berpindah, dan pembayaran diselesaikan memakai simulator resmi Midtrans.
 
+### 1. Buat pesanan
 1. Buka halaman checkout: https://pandu-skill.pages.dev/checkout.html
-2. Pilih kelas **Excel** dan paket **Privat 4 sesi** (Rp 300.000), lalu klik **Lanjut isi data**.
-3. Isi data diri dengan contoh apa saja, lalu klik **Pilih metode bayar**.
-4. Di ringkasan pesanan, masukkan voucher `PELAJAR10` dan klik **Pakai**. Harga turun menjadi Rp 270.000.
-5. Pilih **Midtrans** (Payment gateway), lalu klik **Buat pesanan & bayar**. Jendela pembayaran Midtrans terbuka.
-6. Bayar dengan salah satu cara uji coba Midtrans:
-   - **Virtual account BCA**: salin nomor VA, buka [simulator BCA VA](https://simulator.sandbox.midtrans.com/bca/va/index),
-     tempel nomornya, lalu bayar.
-   - **QRIS**: salin URL gambar QR, lalu bayar di [simulator QRIS](https://simulator.sandbox.midtrans.com/v2/qris/index).
-   - **Kartu kredit**: `4811 1111 1111 1114`, CVV `123`, bulan/tahun kedaluwarsa bebas di masa depan, OTP `112233`.
-7. Kembali ke checkout. Status berubah sendiri menjadi **LUNAS** setelah Midtrans mengonfirmasi (atau klik
-   **Cek status pembayaran**). Invoice bisa dicetak/disimpan sebagai PDF atau ditambahkan ke Google Calendar.
-8. Buka **Pesanan saya** di kanan atas untuk melihat riwayat pesanan.
+2. Pilih kelas dan paket, misalnya **Excel**, **Privat 4 sesi** (Rp 300.000), lalu klik **Lanjut isi data**.
+3. Isi nama, nomor WhatsApp, email, tanggal mulai, dan waktu belajar, lalu klik **Pilih metode bayar**.
+4. (Opsional) Masukkan voucher `PELAJAR10` di ringkasan pesanan dan klik **Pakai**. Total menjadi Rp 270.000.
+5. Metode **Midtrans** sudah terpilih. Klik **Buat pesanan & bayar**, dan jendela pembayaran Midtrans akan terbuka.
 
-Metode manual (QRIS statis, e-wallet, transfer bank) tetap tersedia. Dalam mode demo, metode ini bisa diselesaikan
-dengan tombol **⚡ Simulasi lunas (demo)**.
+### 2. Bayar di jendela Midtrans
+Pilih salah satu cara berikut.
+
+**A. Virtual account BCA (disarankan)**
+1. Di jendela Midtrans, pilih **Virtual account → BCA**, lalu salin **nomor VA** yang muncul.
+2. Buka simulator BCA VA di tab baru: https://simulator.sandbox.midtrans.com/bca/va/index
+3. Tempel nomor VA, klik **Inquire**, periksa nominalnya, lalu klik **Pay**.
+
+**B. Kartu kredit/debit (tanpa membuka tab lain)**
+1. Di jendela Midtrans, pilih **Credit/debit card**.
+2. Isi nomor kartu `4811 1111 1111 1114`, masa berlaku bebas asal di masa depan (misalnya `01/30`), dan CVV `123`.
+3. Saat diminta OTP, ketik `112233`.
+
+Metode kartu hanya muncul jika sudah aktif di dasbor Midtrans Sandbox (**Settings → Snap Checkout**).
+
+**C. QRIS**
+1. Di jendela Midtrans, pilih **QRIS**. Klik kanan gambar QR, lalu pilih **Salin alamat gambar** (*Copy Image Address*).
+2. Buka simulator QRIS: https://simulator.sandbox.midtrans.com/v2/qris/index
+3. Tempel alamat gambar QR, klik **Scan QR**, lalu klik **Pay**.
+
+QRIS Sandbox tidak bisa dibayar dengan aplikasi e-wallet sungguhan. Gunakan simulator di atas.
+
+### 3. Selesaikan pesanan
+1. Kembali ke tab checkout. Jika jendela Midtrans masih terbuka, tutup saja.
+2. Status berubah menjadi **LUNAS** secara otomatis. Jika belum, klik **Cek status pembayaran**.
+3. Invoice LUNAS tampil dan bisa dicetak/disimpan sebagai PDF atau ditambahkan ke Google Calendar.
+4. Riwayat pesanan ada di menu **Pesanan saya** (kanan atas). Transaksinya juga tercatat di dasbor Midtrans
+   (environment **Sandbox** → menu **Transaction**).
+
+Jika jendela Midtrans tertutup sebelum membayar, klik **Bayar sekarang** untuk membukanya lagi. Batas waktu
+pembayaran adalah 60 menit.
 
 ## Halaman utama
 [`index.html`](index.html) berisi hero interaktif (parallax), statistik beranimasi, rekomendasi kelas sesuai kebutuhan,
@@ -71,11 +95,9 @@ dipakai dengan keyboard, berlabel untuk pembaca layar, dan menghormati pengatura
 
 1. **Paket** — pilih kelas, format (privat/kelompok), jumlah sesi dan peserta; harga dihitung langsung.
 2. **Data diri** — nama, nomor WhatsApp, email, tanggal mulai, dan waktu favorit, lengkap dengan validasi.
-3. **Metode bayar** — **Midtrans** (payment gateway, lunas otomatis), atau manual: QRIS, GoPay, OVO, DANA, ShopeePay,
-   BCA, Mandiri, BRI.
-4. **Pembayaran** — nomor pesanan dan batas waktu 60 menit (hitung mundur). Untuk Midtrans: tombol **Bayar sekarang**
-   yang membuka jendela Snap dan pengecekan status otomatis. Untuk metode manual: kode unik 3 digit, tombol salin,
-   panduan cara bayar, unggah bukti dengan pratinjau, dan konfirmasi ke WhatsApp dengan pesan otomatis.
+3. **Metode bayar** — payment gateway **Midtrans** (QRIS, e-wallet, virtual account, kartu).
+4. **Pembayaran** — nomor pesanan, batas waktu 60 menit (hitung mundur), tombol **Bayar sekarang** yang membuka
+   jendela Midtrans, dan pengecekan status otomatis ke server.
 5. **Selesai** — invoice berstatus LUNAS, cetak/simpan PDF, dan simpan jadwal ke Google Calendar.
 
 Ringkasan pesanan selalu terlihat, riwayat tersedia di menu **Pesanan saya**, dan pesanan tidak hilang saat halaman
@@ -136,27 +158,24 @@ Cara memasang dari awal:
    `MIDTRANS_SERVER_KEY` dan nilai Server Key Sandbox dari dasbor Midtrans (**Settings → Access Keys**), lalu simpan.
 6. Buka tab **Deployments**, lalu klik **Retry deployment** pada deployment terbaru agar secret terbaca.
 
-## Mode demo vs. sungguhan
-`demoMode: true` di [`config.js`](config.js) menampilkan banner demo dan tombol **Simulasi lunas**, serta memverifikasi
-otomatis setelah "Saya sudah bayar" — cocok untuk presentasi.
+## Mode uji coba vs. sungguhan
+Saat ini Midtrans berjalan di **Sandbox** (`midtrans.production: false` di `config.js`), sehingga tidak ada uang
+sungguhan. Untuk menerima pembayaran sungguhan, lihat langkah beralih ke Production di bagian
+[Payment gateway Midtrans](#payment-gateway-midtrans).
 
-Sebelum menerima pembayaran sungguhan:
-1. Ganti nomor e-wallet/rekening dan nama pemilik di `config.js`, lalu set `demoMode: false`.
-2. Letakkan gambar QRIS resmi bernama `qris.png` di akar repo (jangan memakai QR buatan). Tanpa file ini, mode demo
-   menampilkan QR ilustrasi berlabel DEMO.
-3. Ganti nomor WhatsApp, email, dan tautan media sosial.
-
-Metode Midtrans terverifikasi otomatis. Metode manual tetap diverifikasi lewat WhatsApp.
+Metode bayar manual (QRIS statis, e-wallet, dan transfer bank dengan nomor contoh) masih ada di `config.js`, tetapi
+disembunyikan dengan `pembayaranManual: false`. Ubah ke `true` untuk menampilkannya lagi. Metode manual diverifikasi
+lewat WhatsApp, dan dalam `demoMode` bisa diselesaikan dengan tombol **Simulasi lunas**.
 
 Keterbatasan saat ini:
-- Belum ada database. Pesanan dan riwayat disimpan di peramban pembeli, jadi admin melihat transaksi Midtrans di
-  dasbor Midtrans, bukan di dasbor Pandu Skill.
+- Belum ada database. Pesanan dan riwayat disimpan di peramban pembeli, jadi admin melihat transaksi di dasbor
+  Midtrans, bukan di dasbor Pandu Skill.
 - Status dicek saat pembeli kembali ke halaman atau menekan **Cek status pembayaran**. Notifikasi otomatis dari
   Midtrans (webhook) belum dipasang.
 
 ## Struktur
 ```
-config.js        satu-satunya file yang perlu diubah: harga, kelas, paket, kontak, pembayaran, voucher, Midtrans, traktir, mode demo
+config.js        satu-satunya file yang perlu diubah: harga, kelas, paket, kontak, pembayaran, voucher, Midtrans, traktir, mode demo/manual
 index.html       halaman utama (landing)
 style.css        gaya halaman utama
 script.js        interaksi halaman utama: tema, animasi, demo Excel, kalkulator paket
