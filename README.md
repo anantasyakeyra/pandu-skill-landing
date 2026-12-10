@@ -9,6 +9,7 @@ kerangka kerja dan tanpa proses build, lalu di-hosting di **Cloudflare Pages** b
 - **Halaman pendaftaran & pembayaran**: https://pandu-skill.pages.dev/checkout.html
 - **Kode sumber**: [`index.html`](index.html) (halaman utama), [`checkout.html`](checkout.html) (checkout)
 - **Tata cara pembayaran**: lihat [Tata cara pembayaran](#tata-cara-pembayaran)
+- **Promosi di Threads**: https://www.threads.com/share/EQWtYJFsa
 - **Anggota**: lihat [Anggota](#anggota)
 
 ## Anggota
@@ -19,6 +20,13 @@ kerangka kerja dan tanpa proses build, lalu di-hosting di **Cloudflare Pages** b
 | Reza Akmal Wibowo | 12010223140036 |
 | Augustinus Giovanni | 12010223140023 |
 | M Rafie Alfatiha | 12010223140039 |
+
+## Promosi
+Pandu Skill dipromosikan lewat video interaktif berdurasi 30 detik di Threads. Video mengajak penonton menjawab kuis
+"Kamu paling butuh kelas yang mana? A. Excel, B. Canva, C. Notion" di kolom komentar, memperlihatkan alur daftar dan
+bayar di website, lalu menautkan ke situs.
+
+- **Postingan Threads**: https://www.threads.com/share/EQWtYJFsa
 
 ## Kelas dan harga
 
