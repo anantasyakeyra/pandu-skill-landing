@@ -1,259 +1,391 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
-  <title>Pandu Skill — Kelas Excel, Canva, dan Notion untuk Pemula</title>
-  <meta name="description" content="Belajar Excel, Canva, dan Notion dari nol bersama Pandu Skill. Pilih tutor privat atau kelompok kecil untuk kelas online lewat Google Meet.">
-  <meta property="og:title" content="Pandu Skill — Kelas Excel, Canva, dan Notion untuk Pemula">
-  <meta property="og:description" content="Kelas privat & kelompok kecil lewat Google Meet. Daftar dan bayar online dalam 2 menit.">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#100e1d">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23defa99'/%3E%3Cpath d='M4 7c3.6-.7 5.7 0 8 1.8 2.3-1.8 4.4-2.5 8-1.8v10c-3.6-.7-5.7 0-8 1.8-2.3-1.8-4.4-2.5-8-1.8z' fill='none' stroke='%23202b0d' stroke-width='1.8'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
-  <script>try{const t=localStorage.getItem('pandu-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
-  <script src="config.js" defer></script>
-  <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kilau Laundry Tembalang — Website Demo</title>
+<meta name="description" content="Website demo jasa laundry kiloan dan antar-jemput di sekitar Undip Tembalang. Pembayaran QR hanya simulasi.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    --biru:#1f5fa8; --biru-tua:#163f6e; --mint:#e7f5f1; --teal:#1a9c82;
+    --abu:#5b6675; --garis:#dde3ea; --latar:#f6f8fb; --merah:#c62828; --kuning:#fff4d6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d2733;background:var(--latar);line-height:1.55}
+  a{color:var(--biru)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Pita demo */
+  .demo-bar{background:var(--merah);color:#fff;text-align:center;font-size:.88rem;padding:7px 12px;font-weight:600;letter-spacing:.2px}
+
+  header{background:#fff;border-bottom:1px solid var(--garis);position:sticky;top:0;z-index:20}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;color:var(--biru-tua);text-decoration:none}
+  .logo .ico{width:36px;height:36px;border-radius:10px;background:var(--biru);display:grid;place-items:center;color:#fff;font-size:1.1rem}
+  .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+  .nav ul a{text-decoration:none;color:var(--abu);font-weight:500}
+  .nav ul a:hover{color:var(--biru)}
+  @media(max-width:720px){.nav ul{display:none}}
+
+  .hero{background:linear-gradient(135deg,var(--biru-tua),var(--biru));color:#fff;padding:64px 0 72px}
+  .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+  .hero h1{font-size:2.3rem;line-height:1.2;margin:0 0 14px}
+  .hero p{font-size:1.08rem;opacity:.92;margin:0 0 24px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:.88rem}
+  .btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:600;padding:12px 22px;border-radius:10px;text-decoration:none}
+  .btn-putih{background:#fff;color:var(--biru-tua)}
+  .btn-utama{background:var(--teal);color:#fff}
+  .btn-utama:hover{filter:brightness(1.07)}
+  .btn-garis{background:transparent;border:1.5px solid var(--garis);color:var(--abu)}
+  .hero-card{background:#fff;color:#1d2733;border-radius:16px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+  .hero-card h3{margin:0 0 10px;font-size:1rem;color:var(--biru-tua)}
+  .hero-card ol{margin:0;padding-left:20px;color:var(--abu);font-size:.95rem}
+  .hero-card li{margin-bottom:6px}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr}.hero h1{font-size:1.8rem}}
+
+  section{padding:56px 0}
+  h2.judul{font-size:1.6rem;margin:0 0 6px;color:var(--biru-tua)}
+  p.sub{color:var(--abu);margin:0 0 28px}
+
+  .grid-layanan{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:20px}
+  .kartu .em{font-size:1.6rem}
+  .kartu h3{margin:8px 0 4px;font-size:1.05rem}
+  .kartu .harga{font-weight:700;color:var(--teal);font-size:1.1rem}
+  .kartu .ket{color:var(--abu);font-size:.9rem;margin-top:6px}
+  .catatan-harga{margin-top:14px;font-size:.85rem;color:var(--abu)}
+
+  .area{background:var(--mint)}
+  .area-list{display:flex;flex-wrap:wrap;gap:10px}
+  .area-list span{background:#fff;border:1px solid #c6e6dd;padding:8px 14px;border-radius:999px;font-size:.92rem}
+
+  /* Form pesan */
+  .pesan-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+  @media(max-width:860px){.pesan-grid{grid-template-columns:1fr}}
+  form .baris{margin-bottom:14px}
+  label{display:block;font-weight:600;font-size:.92rem;margin-bottom:5px}
+  input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--garis);border-radius:9px;font:inherit;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:2px solid #b8d2f0;border-color:var(--biru)}
+  .dua{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cek{display:flex;gap:8px;align-items:center;font-weight:500}
+  .cek input{width:auto}
+  .ringkas{position:sticky;top:84px}
+  .ringkas table{width:100%;border-collapse:collapse;font-size:.95rem}
+  .ringkas td{padding:6px 0;border-bottom:1px dashed var(--garis)}
+  .ringkas td:last-child{text-align:right}
+  .ringkas .total td{font-weight:800;font-size:1.1rem;border-bottom:0;padding-top:12px;color:var(--biru-tua)}
+  .err{color:var(--merah);font-size:.85rem;margin-top:4px;display:none}
+
+  /* Modal pembayaran */
+  .modal{position:fixed;inset:0;background:rgba(10,20,35,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .modal.buka{display:flex}
+  .modal-box{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:24px;max-height:92vh;overflow:auto}
+  .modal-box h3{margin:0 0 4px;color:var(--biru-tua)}
+  .peringatan{background:var(--kuning);border:1px solid #f0d27a;border-radius:10px;padding:10px 12px;font-size:.86rem;margin:12px 0}
+  .qr-wadah{position:relative;width:240px;height:240px;margin:14px auto;border:1px solid var(--garis);border-radius:12px;display:grid;place-items:center;overflow:hidden;background:#fff}
+  .qr-wadah #qr{opacity:.55}
+  .qr-wadah .cap{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+  .qr-wadah .cap span{transform:rotate(-28deg);background:rgba(198,40,40,.92);color:#fff;font-weight:800;padding:6px 18px;font-size:1.05rem;letter-spacing:1px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .qr-label{text-align:center;font-weight:700;color:var(--merah);font-size:.9rem;margin-top:-4px}
+  .info-bayar{font-size:.92rem;color:var(--abu);text-align:center}
+  .info-bayar b{color:#1d2733}
+  .aksi{display:flex;gap:10px;margin-top:16px}
+  .aksi .btn{flex:1}
+
+  /* Riwayat */
+  .riwayat-item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--garis);font-size:.93rem}
+  .status{font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--teal);white-space:nowrap;align-self:center}
+
+  footer{background:var(--biru-tua);color:#cfdbea;padding:28px 0;font-size:.88rem}
+  footer b{color:#fff}
+</style>
 </head>
 <body>
-  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
-    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h1.5a2.5 2.5 0 0 1 0 5H17M7 3v2m4-2v2m4-2v2M4 21h13"/></symbol>
-    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M3 5.5c4.5-.9 7.1 0 9 2.2 1.9-2.2 4.5-3.1 9-2.2v12c-4.5-.9-7.1 0-9 2.2-1.9-2.2-4.5-3.1-9-2.2zM12 7.7v12"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.6L4 20l.9-4.3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 11.5h.01m3.5 0h.01m3.5 0h.01" stroke-width="2.6"/></symbol>
-    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></symbol>
-    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M10 9v11"/></symbol>
-    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 5-4 3 2 4-5 5 5"/></symbol>
-    <symbol id="i-note" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 8h7m-7 4h7m-7 4h4M3 7h4M3 12h4M3 17h4"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2c1.2 6.2 3.8 8.8 10 10-6.2 1.2-8.8 3.8-10 10-1.2-6.2-3.8-8.8-10-10C8.2 10.8 10.8 8.2 12 2Z"/></symbol>
-    <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5zm4 2v5c3 3 9 3 12 0v-5m4-2v6"/></symbol>
-    <symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12c5 3 13 3 18 0m-9 1v3"/></symbol>
-    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l2 12H3L5 8zm4 2V6a3 3 0 0 1 6 0v4"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h3m4 0h3"/></symbol>
-    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1"/><path d="m3 17 5-4 4 3 4-5 5 6"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
-    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm-4 3v-1m7-7v2"/></symbol>
-    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/><path d="M17 13.5h.01" stroke-width="2.6"/></symbol>
-    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8m4.7-8v8m4.6-8v8M19 10v8M3 21h18"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1.2-3.5 3.6-5 6.5-5s5.3 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7m2.5 3.5c1.5.8 2.5 2.4 3 5"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8m-8 4h5"/></symbol>
-    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21z"/><path d="M9 8h6m-6 4h6m-6 4h3"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></symbol>
-  </svg>
-  <a class="skip button" href="#isi">Lewati ke isi utama</a>
-  <div id="awal"></div>
-  <header class="site-header">
-    <div class="scroll-progress" aria-hidden="true"></div>
-    <div class="wrap header-inner">
-      <a class="logo" href="#awal"><span class="logo-mark"><svg class="icon" aria-hidden="true"><use href="#i-logo"/></svg></span><span>Pandu <strong>Skill</strong></span></a>
-      <nav aria-label="Navigasi utama">
-        <a href="#kelas">Kelas</a><a href="#keunggulan">Keunggulan</a><a href="#paket">Paket</a><a href="#pembayaran">Pembayaran</a><a href="#faq">FAQ</a>
-      </nav>
-      <div class="header-actions">
-        <button class="button theme-toggle" type="button" aria-label="Aktifkan mode terang"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
-        <a class="button header-button header-wa" href="https://wa.me/6281234567890?text=Halo%20Pandu%20Skill%2C%20saya%20ingin%20konsultasi%20tentang%20kelas." target="_blank" rel="noopener noreferrer" data-wa="Halo Pandu Skill, saya ingin konsultasi tentang kelas."><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> <span>WhatsApp</span></a>
-        <a class="button button-primary header-button" href="checkout.html">Daftar sekarang</a>
-      </div>
-    </div>
-  </header>
-  <main id="isi" tabindex="-1">
-    <section class="hero" aria-labelledby="judul">
-      <div class="hero-blob" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
-        <div>
-          <span class="eyebrow">Kelas keterampilan digital</span>
-          <h1 id="judul">Belajar Excel, Canva, dan Notion dari nol, <em>langsung dipakai.</em></h1>
-          <p class="hero-description">Kelas privat dan kelompok kecil lewat Google Meet untuk pemula, mahasiswa, dan pelaku usaha kecil yang ingin belajar lewat latihan praktis.</p>
-          <div class="hero-actions"><a class="button button-primary button-lg" href="checkout.html">Daftar &amp; bayar online <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="button button-lg" href="#kelas">Jelajahi kelas</a></div>
-          <ul class="hero-note">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg> Live via Google Meet</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg> Bayar QRIS / e-wallet / VA via Midtrans</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Daftar &lt; 2 menit</li>
-          </ul>
-        </div>
-        <div class="visual" aria-hidden="true">
-          <div class="app-window app-excel">
-            <div class="app-bar"><svg class="icon"><use href="#i-grid"/></svg> Excel <span class="window-dots">● ● ●</span></div>
-            <div class="app-sheet"><div class="formula"><i>ƒx</i> =SUM(B2:B4)</div><div class="mock-grid"><span></span><span>A</span><span>B</span><span>C</span><span>1</span><strong>Barang</strong><strong>Jumlah</strong><strong>Harga</strong><span>2</span><span>Buku</span><span>3</span><span>12.000</span><span>3</span><span>Pena</span><span>5</span><span>4.000</span><span>4</span><span>Map</span><span>2</span><span>8.000</span></div></div>
-          </div>
-          <div class="app-window app-canva">
-            <div class="app-bar"><svg class="icon"><use href="#i-layout"/></svg> Canva <span class="window-dots">● ● ●</span></div>
-            <div class="app-canvas"><svg viewBox="0 0 164 115"><rect width="164" height="115" rx="8" fill="var(--art-lilac)"/><circle cx="129" cy="81" r="51" fill="var(--art-violet)"/><circle cx="132" cy="27" r="13" fill="var(--art-yellow)"/><path d="M0 92 73 55 102 115H0Z" fill="var(--art-pink)"/><text x="12" y="38" fill="var(--art-ink)" font-size="18" font-weight="800">Bikin ide</text><text x="12" y="57" fill="var(--art-ink)" font-size="18" font-weight="800">jadi nyata.</text></svg><div class="swatches"><b></b><b></b><b></b></div></div>
-          </div>
-          <div class="app-window app-notion">
-            <div class="app-bar"><svg class="icon"><use href="#i-note"/></svg> Notion <span class="window-dots">● ● ●</span></div>
-            <div class="app-notes"><strong>Rencana minggu ini</strong><p><span>✓</span> Rapikan catatan</p><p><span>✓</span> Buat daftar tugas</p><p><span>□</span> Siapkan jadwal</p></div>
-          </div>
-          <svg class="spark spark-top icon"><use href="#i-star"/></svg><svg class="spark spark-bottom icon"><use href="#i-star"/></svg>
-          <span class="visual-caption">RUANG BELAJAR <span></span> 01—03</span>
-        </div>
-      </div>
-    </section>
-    <section class="stats" aria-label="Ringkasan Pandu Skill">
-      <div class="wrap stats-inner">
-        <div><strong data-count="3" aria-hidden="true">3</strong><p><span class="sr-only">3 </span>kelas <small>Excel, Canva, dan Notion</small></p></div>
-        <div><strong data-count="12" aria-hidden="true">12</strong><p><span class="sr-only">12 </span>pertemuan contoh <small>4 per kelas di silabus</small></p></div>
-        <div><strong>24/7</strong><p>bayar online <small>Midtrans: QRIS, e-wallet, VA</small></p></div>
-      </div>
-    </section>
-    <div class="marquee">
-      <div class="marquee-clip"><div class="marquee-track" aria-hidden="true"><div><span>Rumus Excel</span><span>Pivot Table</span><span>Desain Feed</span><span>Template Notion</span><span>Dashboard</span></div><div><span>Rumus Excel</span><span>Pivot Table</span><span>Desain Feed</span><span>Template Notion</span><span>Dashboard</span></div></div></div>
-      <span class="sr-only">Keterampilan: Rumus Excel, Pivot Table, Desain Feed, Template Notion, Dashboard</span>
-      <button class="marquee-toggle" type="button" aria-label="Jeda pita keterampilan" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
-    </div>
-    <section class="needs" aria-labelledby="judul-kebutuhan">
-      <div class="wrap">
-        <span class="eyebrow">Temukan kelasmu</span>
-        <h2 id="judul-kebutuhan">Mau belajar buat apa?</h2>
-        <p>Pilih kebutuhanmu untuk melihat rekomendasi kelas.</p>
-        <div class="choices" role="group" aria-label="Kebutuhan belajar">
-          <button type="button" class="button choice" data-need="kuliah" aria-pressed="false" aria-controls="rekomendasi"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg> Tugas kuliah</button>
-          <button type="button" class="button choice" data-need="kantor" aria-pressed="false" aria-controls="rekomendasi"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg> Kerja kantoran</button>
-          <button type="button" class="button choice" data-need="jualan" aria-pressed="false" aria-controls="rekomendasi"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg> Jualan online</button>
-          <button type="button" class="button choice" data-need="jadwal" aria-pressed="false" aria-controls="rekomendasi"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Rapikan catatan dan jadwal</button>
-        </div>
-        <div id="rekomendasi" role="status"><div class="recommendation" hidden><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><div><strong id="kelas-disarankan"></strong> <span id="alasan"></span> <a id="rekomendasi-link" class="inline-link" href="checkout.html" hidden>Daftar kelas ini →</a></div></div></div>
-      </div>
-    </section>
-    <section class="section" id="kelas" aria-labelledby="judul-kelas">
-      <div class="wrap">
-        <div class="section-head"><span class="eyebrow">01 / Kelas</span><h2 id="judul-kelas">Tiga kelas, satu titik mulai: dari nol.</h2><p>Latihan sederhana dengan contoh yang dekat dengan kegiatan sehari-hari.</p></div>
-        <div class="cards class-grid">
-          <article class="card"><span class="tile tile-green"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><h3>Excel untuk pemula</h3><p>Rapikan angka dan data tanpa harus menghafal banyak rumus.</p><ul class="topics"><li>Membuat dan merapikan tabel</li><li>Menggunakan SUM, AVERAGE, dan IF</li><li>Mengurutkan dan menyaring data</li></ul><a class="card-link" href="checkout.html?kelas=excel">Daftar kelas ini <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-          <article class="card"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg></span><h3>Canva untuk konten dan promosi</h3><p>Buat desain sederhana untuk media sosial dan kebutuhan jualan.</p><ul class="topics"><li>Memilih dan mengubah templat</li><li>Menata warna, teks, dan gambar</li><li>Mengekspor desain untuk media sosial</li></ul><a class="card-link" href="checkout.html?kelas=canva">Daftar kelas ini <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-          <article class="card"><span class="tile tile-peach"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span><h3>Notion untuk produktivitas</h3><p>Kumpulkan catatan, tugas, dan jadwal dalam satu ruang kerja.</p><ul class="topics"><li>Membuat halaman dan blok catatan</li><li>Menyusun daftar tugas dan jadwal</li><li>Mengatur tampilan tabel dan kalender</li></ul><a class="card-link" href="checkout.html?kelas=notion">Daftar kelas ini <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="keunggulan" aria-labelledby="judul-keunggulan">
-      <div class="wrap">
-        <div class="section-head"><span class="eyebrow">Kenapa / Pandu Skill</span><h2 id="judul-keunggulan">Belajar terarah, tanpa ribet.</h2><p>Semua yang kamu butuhkan untuk mulai — dari pendaftaran sampai latihan setelah kelas.</p></div>
-        <div class="bento">
-          <article class="bento-card bento-wide"><span class="tile tile-green"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg></span><div><h3>Live bareng tutor, bukan video rekaman</h3><p>Tanya langsung saat bingung. Layar dibagikan lewat Google Meet supaya kamu bisa ikut mempraktikkan.</p></div></article>
-          <article class="bento-card"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Kelas kecil</h3><p>Privat atau maksimal 5 orang, jadi semua kebagian perhatian.</p></article>
-          <article class="bento-card"><span class="tile tile-peach"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><h3>File latihan</h3><p>Dapat materi dan file latihan untuk diulang di rumah.</p></article>
-          <article class="bento-card"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><h3>Jadwal fleksibel</h3><p>Pilih pagi, siang, atau malam sesuai waktumu.</p></article>
-          <article class="bento-card bento-wide bento-accent"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><div><h3>Daftar &amp; bayar online, langsung dapat invoice</h3><p>Pilih paket, isi data, lalu bayar lewat payment gateway Midtrans (QRIS, e-wallet, atau virtual account). Status lunas terverifikasi otomatis.</p></div><a class="button button-primary" href="checkout.html">Coba checkout <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-        </div>
-      </div>
-    </section>
-    <section class="section section-alt" id="demo" aria-labelledby="judul-demo">
-      <div class="wrap feature-layout">
-        <div class="section-head"><span class="eyebrow">Lab / Excel</span><h2 id="judul-demo">Coba rumus pertamamu</h2><p>Ubah barang, jumlah, atau harga langsung di tabel. Total tiap baris dan jumlah keseluruhan ikut diperbarui.</p><code class="formula-chip">= Jumlah × Harga</code></div>
-        <div class="sheet">
-          <div class="sheet-bar"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg> Latihan pencatatan <span>DEMO INTERAKTIF</span></div>
-          <!-- Isian contoh dapat diedit tanpa menyimpan data. -->
-          <table id="demo-table" aria-label="Tabel latihan Excel">
-            <thead><tr><th scope="col">Barang</th><th scope="col">Jumlah</th><th scope="col">Harga</th><th scope="col">Total</th></tr></thead>
-            <tbody>
-              <tr><td><input type="text" value="Buku" aria-label="Barang baris 1"></td><td><input type="number" min="0" max="9999" step="1" value="3" aria-label="Jumlah baris 1"></td><td><input type="number" min="0" max="999999999" step="1" value="12000" aria-label="Harga baris 1 dalam rupiah"></td><td class="row-total">Rp 36.000</td></tr>
-              <tr><td><input type="text" value="Pena" aria-label="Barang baris 2"></td><td><input type="number" min="0" max="9999" step="1" value="5" aria-label="Jumlah baris 2"></td><td><input type="number" min="0" max="999999999" step="1" value="4000" aria-label="Harga baris 2 dalam rupiah"></td><td class="row-total">Rp 20.000</td></tr>
-              <tr><td><input type="text" value="Map" aria-label="Barang baris 3"></td><td><input type="number" min="0" max="9999" step="1" value="2" aria-label="Jumlah baris 3"></td><td><input type="number" min="0" max="999999999" step="1" value="8000" aria-label="Harga baris 3 dalam rupiah"></td><td class="row-total">Rp 16.000</td></tr>
-            </tbody>
-            <tfoot><tr><th scope="row" colspan="3">Jumlah keseluruhan</th><td id="demo-total">Rp 72.000</td></tr></tfoot>
-          </table>
-          <p id="demo-status" class="sr-only" role="status"></p>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="silabus" aria-labelledby="judul-silabus">
-      <div class="wrap feature-layout">
-        <div class="section-head"><span class="eyebrow">Peta / Belajar</span><h2 id="judul-silabus">Lihat isi kelasnya.</h2><p>Empat contoh pertemuan per kelas. Urutan ini bisa disesuaikan dengan kebutuhanmu.</p></div>
-        <div class="accordion">
-          <details name="silabus" open><summary><span class="tile tile-green"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span> Excel untuk pemula <span class="accordion-count">4 langkah</span></summary><div class="accordion-body"><ol class="timeline"><li>Mengenal sel, format angka, dan tabel</li><li>Menghitung dengan SUM, AVERAGE, dan IF</li><li>Merapikan data dengan urut dan filter</li><li>Latihan ringkasan Pivot Table dan dashboard sederhana</li></ol></div></details>
-          <details name="silabus"><summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg></span> Canva untuk konten dan promosi <span class="accordion-count">4 langkah</span></summary><div class="accordion-body"><ol class="timeline"><li>Mengenal kanvas dan memilih templat</li><li>Menata teks, warna, dan gambar</li><li>Membuat desain feed promosi</li><li>Mengekspor desain sesuai ukuran media sosial</li></ol></div></details>
-          <details name="silabus"><summary><span class="tile tile-peach"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span> Notion untuk produktivitas <span class="accordion-count">4 langkah</span></summary><div class="accordion-body"><ol class="timeline"><li>Membuat halaman dan blok catatan</li><li>Menyusun tugas serta jadwal mingguan</li><li>Mengatur tampilan tabel dan kalender</li><li>Menyusun templat Notion untuk rutinitas sendiri</li></ol></div></details>
-        </div>
-      </div>
-    </section>
-    <section class="section section-alt" id="paket" aria-labelledby="judul-paket">
-      <div class="wrap">
-        <div class="section-head"><span class="eyebrow">02 / Paket</span><h2 id="judul-paket">Pilih cara belajarmu.</h2><p>Belajar berdua dengan tutor atau latihan bareng dalam kelompok kecil. Ambil 4 sesi privat sekaligus untuk harga bundle.</p></div>
-        <div class="cards pricing">
-          <article class="card package-card"><span class="package-type">Satu lawan satu</span><h3>Privat 1 sesi</h3><p>Bahas satu topik atau bawa contoh tugas yang sedang kamu kerjakan.</p><p class="price" data-price="privat1">Rp 85.000</p><span class="price-label">per sesi · 90 menit</span><ul class="topics"><li>Topik bebas sesuai kebutuhan</li><li>File latihan</li></ul><a class="button package-link" href="checkout.html?paket=privat1" data-package="privat1">Pilih paket <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-          <article class="card package-card featured"><span class="ribbon">Paling populer</span><span class="package-type">Belajar bertahap</span><h3>Privat paket 4 sesi</h3><p>Pelajari dasar-dasarnya, lalu gunakan sesi berikutnya untuk latihan dan membahas pertanyaan.</p><p class="price"><s data-price-normal="privat4">Rp 340.000</s> <span data-price="privat4">Rp 300.000</span></p><span class="price-label">total 4 sesi · <b class="save" data-save="privat4">hemat Rp 40.000</b></span><ul class="topics"><li>Silabus lengkap 4 pertemuan</li><li>Konsultasi tugas di sela sesi</li><li>File latihan tiap sesi</li></ul><a class="button button-primary package-link" href="checkout.html?paket=privat4" data-package="privat4">Pilih paket <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-          <article class="card package-card"><span class="package-type">Maksimal 5 orang</span><h3>Kelompok kecil</h3><p>Belajar bersama teman atau rekan usaha dengan topik yang disepakati.</p><p class="price" data-price="kelompok">Rp 45.000</p><span class="price-label">per orang per sesi</span><ul class="topics"><li>Seru belajar bareng teman</li><li>Paling hemat per orang</li></ul><a class="button package-link" href="checkout.html?paket=kelompok" data-package="kelompok">Pilih paket <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
-        </div>
-        <div class="calculator" id="kalkulator">
-          <div class="section-head"><span class="eyebrow">Paket / Fleksibel</span><h3>Racik paket belajarmu.</h3><p>Atur kelas, jumlah sesi, dan format untuk melihat estimasi.</p></div>
-          <form id="package-form">
-            <div class="package-fields">
-              <label>Kelas<select name="kelas"><option value="excel">Excel</option><option value="canva">Canva</option><option value="notion">Notion</option></select></label>
-              <label>Jumlah sesi<select name="sesi"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>12</option></select></label>
-              <label>Format<select name="format"><option value="privat">Privat</option><option value="kelompok">Kelompok (maks. 5)</option></select></label>
-              <label class="peserta-field" hidden>Jumlah peserta<select name="peserta"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
-            </div>
-            <div class="calc-summary">
-              <div role="status"><p id="calc-description">Excel · 1 sesi · Privat</p><p class="calc-price" id="calc-price">Rp 85.000</p><p id="calc-note" class="note">Harga final tampil di checkout.</p></div>
-              <button type="submit" class="button button-primary">Lanjut ke pembayaran <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="pembayaran" aria-labelledby="judul-pembayaran">
-      <div class="wrap">
-        <div class="section-head"><span class="eyebrow">03 / Pembayaran</span><h2 id="judul-pembayaran">Bayar online, sat-set.</h2><p>Checkout empat langkah dengan ringkasan harga transparan, voucher, batas waktu bayar, dan invoice otomatis.</p></div>
-        <div class="pay-overview">
-          <ol class="flow">
-            <li><span class="flow-num">1</span><div><strong>Pilih paket</strong><p>Kelas, format, dan jumlah sesi.</p></div></li>
-            <li><span class="flow-num">2</span><div><strong>Isi data &amp; jadwal</strong><p>Nama, WhatsApp, dan tanggal mulai.</p></div></li>
-            <li><span class="flow-num">3</span><div><strong>Bayar</strong><p>Lewat Midtrans, lunas otomatis tanpa unggah bukti.</p></div></li>
-            <li><span class="flow-num">4</span><div><strong>Terima invoice</strong><p>Simpan PDF &amp; tambahkan ke kalender.</p></div></li>
-          </ol>
-          <div class="pay-methods">
-            <div class="method-row"><span class="method-label"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Payment gateway</span><span class="brand-chip brand-midtrans">Midtrans</span></div>
-            <div class="method-row"><span class="method-label"><svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg> QRIS &amp; e-wallet</span><span class="brand-chip brand-qris">QRIS</span><span class="brand-chip brand-gopay">GoPay</span><span class="brand-chip brand-shopee">ShopeePay</span></div>
-            <div class="method-row"><span class="method-label"><svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg> Virtual account</span><span class="brand-chip brand-bca">BCA</span><span class="brand-chip brand-bni">BNI</span><span class="brand-chip brand-bri">BRI</span><span class="brand-chip brand-permata">Permata</span></div>
-            <div class="pay-cta"><p><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Status pembayaran dicek langsung ke Midtrans, dan invoice LUNAS muncul otomatis.</p><a class="button button-primary" href="checkout.html">Mulai checkout <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="section section-alt" id="cara-daftar" aria-labelledby="judul-daftar">
-      <div class="wrap">
-        <div class="section-head"><span class="eyebrow">04 / Cara daftar</span><h2 id="judul-daftar">Mulai dalam tiga langkah.</h2></div>
-        <ol class="steps">
-          <li><h3>Daftar &amp; bayar online</h3><p>Pilih paket di <a href="checkout.html">halaman checkout</a>, isi data, lalu bayar. Masih ragu? <a href="https://wa.me/6281234567890?text=Halo%20Pandu%20Skill%2C%20saya%20ingin%20mendaftar%20kelas." target="_blank" rel="noopener noreferrer" data-wa="Halo Pandu Skill, saya ingin mendaftar kelas.">Tanya dulu lewat WhatsApp</a>.</p></li>
-          <li><h3>Konfirmasi jadwal</h3><p>Tutor menghubungimu untuk memastikan jadwal dan mengirim tautan Google Meet.</p></li>
-          <li><h3>Ikuti sesi dan lanjut latihan</h3><p>Belajar bersama tutor, lalu dapatkan materi dan latihan untuk dipakai kembali.</p></li>
-        </ol>
-      </div>
-    </section>
-    <section class="section" id="faq" aria-labelledby="judul-faq">
-      <div class="wrap feature-layout">
-        <div class="section-head"><span class="eyebrow">FAQ / Bantuan</span><h2 id="judul-faq">Yang sering ditanyakan.</h2></div>
-        <div class="accordion">
-          <details name="faq"><summary>Apakah kelasnya cocok untuk pemula?</summary><div class="accordion-body"><p>Ya. Ketiga kelas dimulai dari dasar, dengan latihan yang bisa disesuaikan dengan kebutuhanmu.</p></div></details>
-          <details name="faq"><summary>Bagaimana kelas online berlangsung?</summary><div class="accordion-body"><p>Kamu menyepakati jadwal dengan tutor dan menerima tautan Google Meet. Setelah sesi, kamu mendapat materi dan latihan.</p></div></details>
-          <details name="faq"><summary>Metode pembayaran apa saja yang tersedia?</summary><div class="accordion-body"><p>Semua pembayaran lewat payment gateway <strong>Midtrans</strong>: QRIS, e-wallet seperti GoPay dan ShopeePay, virtual account bank, atau kartu. Metodenya dipilih di jendela pembayaran Midtrans, dan status lunas terverifikasi otomatis.</p></div></details>
-          <details name="faq"><summary>Apakah pembayarannya memakai uang sungguhan?</summary><div class="accordion-body"><p>Belum. Saat ini Midtrans berjalan dalam mode <b>Sandbox</b> (uji coba), jadi pembayaran diselesaikan memakai simulator Midtrans tanpa uang sungguhan.</p></div></details>
-          <details name="faq"><summary>Bagaimana kalau lewat batas waktu bayar?</summary><div class="accordion-body"><p>Pesanan otomatis kedaluwarsa. Kamu cukup membuat ulang pesanan dari halaman checkout — data yang sudah diisi tetap tersimpan.</p></div></details>
-          <details name="faq"><summary>Apakah ada diskon pelajar?</summary><div class="accordion-body"><p>Ada. Gunakan kode <b>PELAJAR10</b> di ringkasan pesanan untuk potongan 10%.</p></div></details>
-        </div>
-      </div>
-    </section>
-    <section class="cta-band" aria-labelledby="judul-cta">
-      <div class="wrap cta-inner">
-        <div><h2 id="judul-cta">Siap mulai belajar minggu ini?</h2><p>Pilih paketmu sekarang — prosesnya kurang dari 2 menit.</p></div>
-        <div class="hero-actions"><a class="button button-primary button-lg" href="checkout.html">Daftar sekarang <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button button-lg" href="https://wa.me/6281234567890?text=Halo%20Pandu%20Skill%2C%20saya%20ingin%20konsultasi%20tentang%20kelas." target="_blank" rel="noopener noreferrer" data-wa="Halo Pandu Skill, saya ingin konsultasi tentang kelas."><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Konsultasi gratis</a><a class="button button-lg" data-traktir hidden target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-coffee"/></svg> <span data-traktir-label>Traktir kopi</span></a></div>
-      </div>
-    </section>
-  </main>
-  <div class="mobile-cta" aria-hidden="true" inert>
-    <div><small>Mulai dari</small><strong>Rp 45.000</strong></div>
-    <a class="button button-primary" href="checkout.html">Daftar sekarang</a>
+
+<div class="demo-bar">WEBSITE DEMO — Kode QR di halaman ini hanya simulasi dan TIDAK dapat dipakai untuk membayar.</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="ico">🧺</span>Kilau Laundry</a>
+    <ul>
+      <li><a href="#layanan">Layanan</a></li>
+      <li><a href="#area">Area Antar-Jemput</a></li>
+      <li><a href="#pesan">Pesan</a></li>
+      <li><a href="#riwayat">Pesanan Saya</a></li>
+    </ul>
   </div>
-  <footer id="kontak">
-    <div class="wrap footer-inner">
-      <div><a class="logo" href="#awal"><span class="logo-mark"><svg class="icon" aria-hidden="true"><use href="#i-logo"/></svg></span><span>Pandu <strong>Skill</strong></span></a><p class="footer-location">Semarang, Jawa Tengah (lokasi contoh)</p></div>
-      <div class="footer-links"><a href="checkout.html">Daftar &amp; bayar</a><a href="checkout.html#riwayat">Cek pesanan</a><a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">WhatsApp: 0812-3456-7890</a><a href="https://www.instagram.com/pandu.skill/" target="_blank" rel="noopener noreferrer">Instagram @pandu.skill</a><a href="https://www.tiktok.com/@pandu.skill" target="_blank" rel="noopener noreferrer">TikTok @pandu.skill</a><a data-traktir hidden target="_blank" rel="noopener noreferrer">☕ <span data-traktir-label>Traktir kopi</span></a></div>
-      <p class="footer-disclaimer">© 2026 Pandu Skill · Proyek tugas website usaha. Pembayaran memakai Midtrans Sandbox (uji coba, tanpa uang sungguhan); kontak masih contoh.</p>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Cucian beres, kuliah lancar.</h1>
+      <p>Laundry kiloan dan satuan untuk mahasiswa dan warga sekitar Undip Tembalang. Pesan dari kos, kami jemput dan antar kembali.</p>
+      <div class="chips">
+        <span class="chip">⏱️ Express 6 jam</span>
+        <span class="chip">🛵 Antar-jemput</span>
+        <span class="chip">🧴 Pewangi pilihan</span>
+      </div>
+      <a href="#pesan" class="btn btn-putih">Pesan Sekarang</a>
     </div>
-  </footer>
+    <div class="hero-card">
+      <h3>Cara pesan</h3>
+      <ol>
+        <li>Pilih layanan dan perkiraan berat cucian.</li>
+        <li>Isi alamat kos untuk dijemput.</li>
+        <li>Bayar lewat QR (simulasi di website demo ini).</li>
+        <li>Cucian diantar kembali sesuai estimasi.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="layanan">
+  <div class="wrap">
+    <h2 class="judul">Layanan &amp; Harga</h2>
+    <p class="sub">Harga kiloan dihitung dari berat cucian saat ditimbang.</p>
+    <div class="grid-layanan" id="gridLayanan"></div>
+    <p class="catatan-harga">Harga pada website demo ini hanya ilustrasi. Sesuaikan dengan harga usaha Anda sebelum dipakai.</p>
+  </div>
+</section>
+
+<section id="area" class="area">
+  <div class="wrap">
+    <h2 class="judul">Area Antar-Jemput</h2>
+    <p class="sub">Antar-jemput tersedia untuk kawasan di sekitar kampus Undip Tembalang.</p>
+    <div class="area-list" id="areaList"></div>
+  </div>
+</section>
+
+<section id="pesan">
+  <div class="wrap">
+    <h2 class="judul">Buat Pesanan</h2>
+    <p class="sub">Isi data di bawah ini. Total biaya dihitung otomatis.</p>
+    <div class="pesan-grid">
+      <form class="kartu" id="formPesan" novalidate>
+        <div class="dua">
+          <div class="baris">
+            <label for="nama">Nama</label>
+            <input id="nama" autocomplete="name" placeholder="Nama pemesan">
+            <div class="err" id="errNama">Nama wajib diisi.</div>
+          </div>
+          <div class="baris">
+            <label for="wa">Nomor WhatsApp</label>
+            <input id="wa" inputmode="tel" placeholder="08xxxxxxxxxx">
+            <div class="err" id="errWa">Isi nomor WhatsApp yang valid.</div>
+          </div>
+        </div>
+        <div class="dua">
+          <div class="baris">
+            <label for="pilihLayanan">Layanan</label>
+            <select id="pilihLayanan"></select>
+          </div>
+          <div class="baris">
+            <label for="jumlah" id="labelJumlah">Perkiraan berat (kg)</label>
+            <input id="jumlah" type="number" min="1" step="0.5" value="3">
+            <div class="err" id="errJumlah">Jumlah minimal 1.</div>
+          </div>
+        </div>
+        <div class="dua">
+          <div class="baris">
+            <label for="pewangi">Pewangi</label>
+            <select id="pewangi">
+              <option>Lavender</option><option>Sakura</option><option>Ocean Fresh</option><option>Tanpa pewangi</option>
+            </select>
+          </div>
+          <div class="baris">
+            <label for="areaSel">Area</label>
+            <select id="areaSel"></select>
+          </div>
+        </div>
+        <div class="baris">
+          <label class="cek"><input type="checkbox" id="antar" checked> Antar-jemput ke kos/rumah</label>
+        </div>
+        <div class="baris" id="barisAlamat">
+          <label for="alamat">Alamat penjemputan</label>
+          <textarea id="alamat" rows="2" placeholder="Nama kos, jalan, patokan"></textarea>
+          <div class="err" id="errAlamat">Alamat wajib diisi untuk antar-jemput.</div>
+        </div>
+        <div class="baris">
+          <label for="catatan">Catatan (opsional)</label>
+          <textarea id="catatan" rows="2" placeholder="Contoh: pisahkan pakaian putih"></textarea>
+        </div>
+        <button type="submit" class="btn btn-utama" style="width:100%">Lanjut ke Pembayaran</button>
+      </form>
+
+      <div class="kartu ringkas">
+        <h3 style="margin-top:0;color:var(--biru-tua)">Ringkasan Pesanan</h3>
+        <table>
+          <tr><td id="rLayanan">-</td><td id="rSub">Rp0</td></tr>
+          <tr><td>Biaya antar-jemput</td><td id="rOngkir">Rp0</td></tr>
+          <tr class="total"><td>Total</td><td id="rTotal">Rp0</td></tr>
+        </table>
+        <p style="font-size:.85rem;color:var(--abu);margin:12px 0 0">Estimasi selesai: <b id="rEstimasi">-</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="riwayat" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="judul">Pesanan Saya</h2>
+    <p class="sub">Pesanan tersimpan di browser ini saja.</p>
+    <div class="kartu" id="daftarRiwayat"><p style="color:var(--abu);margin:0">Belum ada pesanan.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Kilau Laundry</b> — nama usaha fiktif untuk keperluan demo. Area Tembalang, Semarang.<br>
+    Website ini adalah contoh/prototipe. Tidak ada transaksi nyata yang diproses dan kode QR di dalamnya bukan kode pembayaran.
+  </div>
+</footer>
+
+<!-- Modal pembayaran simulasi -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="judulModal">
+  <div class="modal-box">
+    <h3 id="judulModal">Pembayaran (Simulasi)</h3>
+    <div class="info-bayar">No. pesanan <b id="mId">-</b></div>
+    <div class="peringatan">⚠️ Ini kode QR <b>contoh</b>. Isinya hanya teks demo, sehingga aplikasi bank atau e-wallet tidak akan memprosesnya. Jangan gunakan untuk transaksi sungguhan.</div>
+    <div class="qr-wadah">
+      <div id="qr"></div>
+      <div class="cap"><span>CONTOH</span></div>
+    </div>
+    <div class="qr-label">BUKAN UNTUK PEMBAYARAN</div>
+    <div class="info-bayar" style="margin-top:10px">Total tagihan<br><b id="mTotal" style="font-size:1.4rem">Rp0</b></div>
+    <div class="aksi">
+      <button class="btn btn-garis" id="btnBatal" type="button">Batal</button>
+      <button class="btn btn-utama" id="btnSudah" type="button">Simulasikan Pembayaran</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ====== DATA (silakan ubah sesuai usaha Anda) ======
+const LAYANAN = [
+  {id:"reg",  em:"👕", nama:"Cuci Kering Setrika Reguler", satuan:"kg",  harga:7000,  jam:48, ket:"Selesai sekitar 2 hari."},
+  {id:"exp",  em:"⚡", nama:"Cuci Kering Setrika Express", satuan:"kg",  harga:12000, jam:6,  ket:"Selesai sekitar 6 jam."},
+  {id:"ck",   em:"🌀", nama:"Cuci Kering Lipat",           satuan:"kg",  harga:5000,  jam:24, ket:"Tanpa setrika, dilipat rapi."},
+  {id:"str",  em:"♨️", nama:"Setrika Saja",                satuan:"kg",  harga:4500,  jam:24, ket:"Untuk pakaian yang sudah bersih."},
+  {id:"bed",  em:"🛏️", nama:"Bed Cover / Selimut",         satuan:"pcs", harga:25000, jam:72, ket:"Per lembar, ukuran apa pun."},
+  {id:"spt",  em:"👟", nama:"Cuci Sepatu",                 satuan:"pasang", harga:30000, jam:72, ket:"Pembersihan menyeluruh."}
+];
+const AREA = [
+  {nama:"Tembalang", ongkir:0},
+  {nama:"Bulusan", ongkir:3000},
+  {nama:"Sumurboto", ongkir:3000},
+  {nama:"Pedalangan", ongkir:5000},
+  {nama:"Meteseh", ongkir:5000},
+  {nama:"Kramas", ongkir:5000}
+];
+
+// ====== UTIL ======
+const rp = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+const $ = id => document.getElementById(id);
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem("kilau_pesanan")||"[]"); }catch(e){ return []; } },
+  set(v){ try{ localStorage.setItem("kilau_pesanan", JSON.stringify(v)); }catch(e){} }
+};
+let memori = store.get();
+
+// ====== RENDER LAYANAN & AREA ======
+$("gridLayanan").innerHTML = LAYANAN.map(l => `
+  <div class="kartu"><div class="em">${l.em}</div><h3>${l.nama}</h3>
+  <div class="harga">${rp(l.harga)} / ${l.satuan}</div><div class="ket">${l.ket}</div></div>`).join("");
+$("areaList").innerHTML = AREA.map(a => `<span>📍 ${a.nama} — ${a.ongkir ? rp(a.ongkir) : "gratis antar-jemput"}</span>`).join("");
+$("pilihLayanan").innerHTML = LAYANAN.map(l => `<option value="${l.id}">${l.nama} (${rp(l.harga)}/${l.satuan})</option>`).join("");
+$("areaSel").innerHTML = AREA.map((a,i) => `<option value="${i}">${a.nama}</option>`).join("");
+
+// ====== HITUNG ======
+function hitung(){
+  const l = LAYANAN.find(x => x.id === $("pilihLayanan").value);
+  const jml = parseFloat($("jumlah").value) || 0;
+  const antar = $("antar").checked;
+  const area = AREA[+$("areaSel").value];
+  const sub = l.harga * jml;
+  const ongkir = antar ? area.ongkir : 0;
+  $("labelJumlah").textContent = l.satuan === "kg" ? "Perkiraan berat (kg)" : `Jumlah (${l.satuan})`;
+  $("jumlah").step = l.satuan === "kg" ? "0.5" : "1";
+  $("rLayanan").textContent = `${l.nama} × ${jml || 0} ${l.satuan}`;
+  $("rSub").textContent = rp(sub);
+  $("rOngkir").textContent = antar ? (ongkir ? rp(ongkir) : "Gratis") : "-";
+  $("rTotal").textContent = rp(sub + ongkir);
+  $("rEstimasi").textContent = l.jam < 24 ? `± ${l.jam} jam` : `± ${l.jam/24} hari`;
+  $("barisAlamat").style.display = antar ? "" : "none";
+  return {l, jml, antar, area, sub, ongkir, total: sub + ongkir};
+}
+["pilihLayanan","jumlah","antar","areaSel"].forEach(id => $(id).addEventListener("input", hitung));
+hitung();
+
+// ====== VALIDASI & CHECKOUT ======
+let pesananAktif = null;
+$("formPesan").addEventListener("submit", e => {
+  e.preventDefault();
+  const h = hitung();
+  const cek = [
+    ["errNama", $("nama").value.trim().length > 0],
+    ["errWa", /^0\d{9,13}$/.test($("wa").value.replace(/[\s-]/g,""))],
+    ["errJumlah", h.jml >= 1],
+    ["errAlamat", !h.antar || $("alamat").value.trim().length > 0]
+  ];
+  let ok = true;
+  cek.forEach(([id, valid]) => { $(id).style.display = valid ? "none" : "block"; if(!valid) ok = false; });
+  if(!ok) return;
+
+  const id = "KL" + Date.now().toString().slice(-8);
+  pesananAktif = {
+    id, nama: $("nama").value.trim(), layanan: h.l.nama, jumlah: h.jml, satuan: h.l.satuan,
+    pewangi: $("pewangi").value, area: h.area.nama, antar: h.antar, total: h.total,
+    waktu: new Date().toLocaleString("id-ID"), status: "Menunggu pembayaran"
+  };
+  bukaModal(pesananAktif);
+});
+
+function bukaModal(p){
+  $("mId").textContent = p.id;
+  $("mTotal").textContent = rp(p.total);
+  const wadah = $("qr"); wadah.innerHTML = "";
+  // Isi QR sengaja berupa teks demo, BUKAN payload QRIS (EMVCo), agar tidak bisa diproses aplikasi pembayaran.
+  const isi = `CONTOH SAJA - BUKAN KODE PEMBAYARAN | Kilau Laundry (demo) | Pesanan ${p.id} | ${rp(p.total)}`;
+  if (typeof QRCode !== "undefined") {
+    new QRCode(wadah, {text: isi, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M});
+  } else {
+    wadah.innerHTML = '<div style="width:200px;height:200px;display:grid;place-items:center;color:#5b6675;font-size:.85rem;text-align:center">Pustaka QR belum termuat.<br>Periksa koneksi internet.</div>';
+  }
+  $("modal").classList.add("buka");
+}
+function tutupModal(){ $("modal").classList.remove("buka"); }
+$("btnBatal").addEventListener("click", tutupModal);
+$("modal").addEventListener("click", e => { if(e.target.id === "modal") tutupModal(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") tutupModal(); });
+
+$("btnSudah").addEventListener("click", () => {
+  if(!pesananAktif) return;
+  pesananAktif.status = "Dibayar (simulasi) — menunggu dijemput";
+  memori.unshift(pesananAktif); store.set(memori);
+  pesananAktif = null;
+  tutupModal();
+  $("formPesan").reset(); $("jumlah").value = 3; hitung();
+  renderRiwayat();
+  location.hash = "riwayat";
+});
+
+// ====== RIWAYAT ======
+function renderRiwayat(){
+  const el = $("daftarRiwayat");
+  if(!memori.length){ el.innerHTML = '<p style="color:var(--abu);margin:0">Belum ada pesanan.</p>'; return; }
+  el.innerHTML = memori.map(p => `
+    <div class="riwayat-item">
+      <div><b>${p.id}</b> · ${p.layanan} × ${p.jumlah} ${p.satuan}<br>
+      <span style="color:var(--abu);font-size:.85rem">${p.waktu} · ${p.area}${p.antar ? " · antar-jemput" : ""} · ${rp(p.total)}</span></div>
+      <span class="status">${p.status}</span>
+    </div>`).join("") +
+    '<p style="margin:14px 0 0"><button class="btn btn-garis" id="btnHapus" type="button">Hapus riwayat</button></p>';
+  $("btnHapus").addEventListener("click", () => { memori = []; store.set(memori); renderRiwayat(); });
+}
+renderRiwayat();
+</script>
 </body>
 </html>
